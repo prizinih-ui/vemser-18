@@ -173,6 +173,18 @@ services:
       traefik.http.routers.phpmyadmin.rule: Host(`db.localhost`)
       traefik.http.services.phpmyadmin.loadbalancer.server.port: 80
 
+  ###################################################
+  # Services: minha-app (versões publicadas no Docker Hub)
+  ###################################################
+  minha-app-v1:
+    image: priscilazini/minha-app:1.0
+    ports:
+      - 8082:3000
+
+  minha-app-v2:
+    image: priscilazini/minha-app:2.0
+    ports:
+      - 8083:3000
 ###################################################
 # Volumes
 #

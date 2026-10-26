@@ -1,0 +1,92 @@
+TASK FINAL DOCKER (26/10/2026) - PROF ALYSON
+Aluno Vemser: Priscila Zini Boragini
+Data: 26/10/2026
+=====================================================
+
+# ---------- 1. Verificações de segurança do repositório ----------
+cd ~/vemser-18
+git branch 
+git status
+git remote -v
+git branch backup-antes-task          # ponto de restauração local
+
+# ---------- 2. Ambiente e primeiro container (tutorial) ----------
+docker --version
+docker compose version
+docker pull docker/welcome-to-docker
+docker run --detach --name welcome --publish 8080:80 docker/welcome-to-docker
+docker ps
+docker rm --force welcome
+
+# ---------- 3. Clone do projeto fora do repositório e cópia para a task ----------
+mkdir -p ~/temp-docker
+cd ~/temp-docker
+git clone https://github.com/docker/getting-started-todo-app
+ls -a ~/vemser-18/02-docker/02-task-final          
+cp -r ~/temp-docker/getting-started-todo-app/. ~/vemser-18/02-docker/02-task-final/
+rm -rf ~/vemser-18/02-docker/02-task-final/.git    # remove o .git do projeto clonado
+ls -a ~/vemser-18/02-docker/02-task-final          # conferencia
+ls -a ~/vemser-18 | grep .git                      
+
+# ---------- 4. Docker Compose ----------
+cd ~/vemser-18/02-docker/02-task-final
+mv compose.yaml docker-compose.yml     # nome exigido pela task
+docker compose config                  # valida o manifesto
+docker compose up --build --detach
+docker compose ps
+docker compose down
+
+# ---------- 5. Imagem 1.0 ----------
+docker build --tag priscilazini/minha-app:1.0 .
+docker run --detach --name todo-v1 --publish 8082:3000 priscilazini/minha-app:1.0
+
+# ---------- 6. Commit da versão 1.0 ----------
+cd ~/vemser-18
+git status
+git add 02-docker/02-task-final
+git diff --cached --stat | tail -5
+git commit -m "feat(docker): Clonagem do getting-started-app, docker-compose v1.0 e branch develop-docker"
+
+# ---------- 7. Imagem 2.0 ----------
+docker build --t priscilazini/minha-app:2.0 .      # ERRO de digitação
+docker build --tag priscilazini/minha-app:2.0 .    # ERRO: não estava na pasta correta
+cd ~/vemser-18/02-docker/02-task-final             # correção de pasta
+pwd
+ls
+
+docker build --tag priscilazini/minha-app:2.0 .
+docker run --detach --name todo-v2 --publish 8082:3000 priscilazini/minha-app:2.0   # ERRO: coloquei na mesma porta da V.1.0
+docker run --detach --name todo-v2 --publish 8083:3000 priscilazini/minha-app:2.0   # ERRO: mesmo erro da aula apesar de não conectar criou o container e precisava excluir para seguir
+docker ps -a
+docker rm todo-v2
+docker run --detach --name todo-v2 --publish 8083:3000 priscilazini/minha-app:2.0  
+docker ps
+docker images | grep minha-app
+
+# ---------- 8. Commit da versão 2.0 ----------
+cd ~/vemser-18
+git add 02-docker/02-task-final
+git commit -m "feat(docker): Criando a versao 2.0"
+
+# ---------- 9. Publicação no Docker Hub ----------
+cd 02-docker/02-task-final
+docker login
+docker push priscilazini/minha-app:1.0
+docker push priscilazini/minha-app:2.0
+
+# ---------- 10. Teste do compose com as imagens publicadas ----------
+cd ~/vemser-18/02-docker/02-task-final
+docker rm --force todo-v1 todo-v2
+docker compose config
+docker compose up --detach minha-app-v1 minha-app-v2
+docker compose ps
+docker compose down
+
+# ---------- 11. Commits finais e envio ao GitHub ----------
+cd ~/vemser-18
+git status
+git add 02-docker/02-task-final
+git commit -m "feat(docker): adiciona servicos minha-app 1.0 e 2.0 ao compose e comandos.txt"
+git fetch origin
+git status
+git push -u origin develop-docker
