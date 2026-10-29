@@ -35,7 +35,7 @@ public class Veiculo {
         return precoBase * 0.03; // imposto no RS
     }
 
-//Sem dados definidos
+
     public void exibirDados() {
         System.out.println("Marca: " + marca);
         System.out.println("Modelo: " + modelo);

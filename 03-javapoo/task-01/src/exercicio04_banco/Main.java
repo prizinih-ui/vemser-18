@@ -5,7 +5,7 @@ public class Main {
     public static void main(String[] args) {
 
 
-        System.out.println("***================***======Banco Bananas======***=================***");
+        System.out.println("***================***======Antonieta's Bank=====***=================***");
         ContaCorrente cc = new ContaCorrente("Maria Leopoldina da Silva Sauro", 308, 2000);
         cc.exibirDados();
         System.out.println("***================***======Conta Corrente======***=================***");
