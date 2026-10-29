@@ -1,4 +1,4 @@
-package exercicio02_folhapgto;
+package exercicio02_concessionaria;
 
 import java.util.Scanner; //Similar ao importar bibliotecas do python
 
@@ -16,7 +16,6 @@ public class Main {
             System.out.print("Tipo (1-Carro, 2-Caminhão): ");
             int tipo = scanner.nextInt();
             scanner.nextLine(); //Para não acontecer o que rolou no exemplo da cris de ontem
-
 
             // dados base da mãe
             System.out.print("Marca: ");
@@ -55,12 +54,26 @@ public class Main {
                 frota[i] = new Caminhao(marca, modelo, ano, preco, carga, eixos);
             }
         }
-        System.out.printf("===== FROTA =====");
+        System.out.println("\n=*=*=*=*=*==*=*=*=*=* FROTA DA LEOPS CONCESSIONARIA *=*=*=*=*==*=*=*=*=");
 
         for (int i = 0; i < frota.length; i++) {
+            if (frota[i] instanceof Carro) {
+                System.out.println("CARRO");
+            } else {
+                System.out.println("CAMINHÃO");
+            }
             frota[i].exibirDados(); // mostra os dados (versão do Carro ou do Caminhao)
-            System.out.println("Imposto: R$ " + frota[i].calcularImposto());
-            System.out.println("-----------------------");
+
+            double total = frota[i].getPrecoBase() + frota[i].calcularImposto() + frota[i].calcularTaxa(); // soma de números
+
+            if (frota[i] instanceof Carro) {
+                System.out.println("Imposto de R$ " + frota[i].calcularImposto() + " e taxa ar condicionado de R$ " + frota[i].calcularTaxa());
+            } else {
+                System.out.println("Imposto:R$ " + frota[i].calcularImposto());
+            }
+
+            System.out.println("Total do veículo R$ " + total);
+            System.out.println("=*=*=*=*=*==*=*=*=*=*=*=*=*=*=*==*=*=*=*=*");
         }
 
         scanner.close(); // fecha o leitor

@@ -36,13 +36,10 @@ public class Maiin {
                 boolean temDoc = (scanner.nextInt() == 1);
                 scanner.nextLine();
 
-                System.out.print("Tipo do documento (ex.: Carteira estudantil): ");
+                System.out.print("Tipo do documento (ex.: Carteira estudantil/ Identidade - Idoso/ Carteira Doador de Sangue): ");
                 String tipoDoc = scanner.nextLine();
 
-                System.out.print("Percentual de desconto (ex.: 0,5 para 50%): ");
-                double desconto = scanner.nextDouble();
-
-                ingressos.add(new IngressoMeia(evento, preco, temDoc, tipoDoc, desconto));
+                ingressos.add(new IngressoMeia(evento, preco, temDoc, tipoDoc));
             }
 
             System.out.print("Cadastrar outro ingresso? (1-Sim, 2-Não): ");
@@ -63,3 +60,4 @@ public class Maiin {
     }
 }
 
+//Deixei a meia-entrada estática, inicialmente tinha deixado para preencher, mas é metade no automático

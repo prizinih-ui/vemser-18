@@ -14,7 +14,7 @@ public class Arqueiro extends Personagem {
     public void atacar(Personagem alvo) {
         if (Math.random() < acertoCritico) { //traz a aleatoriedade como no Python
             System.out.println("O ataque de " + getNome() + " foi crítico!");
-            alvo.receberDano(danoSimples*potencializadorAtaque);
+            alvo.receberDano(calcularDano(danoSimples * potencializadorAtaque));
         } else {
             System.out.println(getNome() + " atira uma flecha simples de cupido, não é crítico");
             alvo.receberDano(danoSimples);

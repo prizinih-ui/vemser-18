@@ -2,7 +2,7 @@ package exercicio01_ecommerce;
 
 public class ProdutoDigital extends Produto {
 
-    private static final double taxaArmazenamento = 1.2; // quis tentar algo diferente e deixar fixo
+    private static final double taxaArmazenamento = 3.5; // quis tentar algo diferente e deixar fixo
     private double tamanhoArquivoMB;
 
     public ProdutoDigital(String nome, double precoBase, double tamanhoArquivoMB) {

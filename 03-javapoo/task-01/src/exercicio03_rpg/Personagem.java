@@ -19,9 +19,14 @@ public class Personagem {
     public int getNivel() {
         return nivel;
     }
+
+    protected int calcularDano(int base) {
+        return base + (nivel / 2) + (int) (Math.random() * 5);
+    }
+
     public void atacar(Personagem alvo) {
         System.out.println(nome + " ataca " + alvo.getNome() + "!");
-        alvo.receberDano(10); // ataque padrão da mãe
+        alvo.receberDano(calcularDano(10));
     }
 
     public void receberDano(int dano) {
@@ -30,12 +35,13 @@ public class Personagem {
             if (vida < 0) {
                 vida = 0;
             }
-            System.out.println(nome + " recebeu " + dano + " de dano. Resta apenas:  " + vida + " !Cuidado nas próximas jogadas");
+            System.out.println(nome + " recebeu " + dano + " de dano. Resta apenas:  " + vida + "!Cuidado nas próximas jogadas");
             if (vida == 0) {
                 System.out.println(nome + " GAME OVER!");
             }
         }
     }
+
     public boolean estaVivo() {
         return vida > 0;
     }

@@ -45,9 +45,15 @@ public class Main {
             }
         }
 
-     // Aqui fazemos a alteração do valor base conforme as regras de cada um
-        System.out.println("\n=====***** ANUNCIO *****=====");
+     //Pesquisei o instanceof para poder usar if tipo
+
+        System.out.println("\n=====***** ANUNCIOS ****=====");
         for (int i = 0; i < portfolio.length; i++) {
+            if (portfolio[i] instanceof Apartamento) {
+                System.out.println("Apartamento Luxuoso com " + portfolio[i].getAreaTotal() + "m²");
+            } else {
+                System.out.println("Casa Aconchegante com " + portfolio[i].getAreaTotal() + "m²");
+            }
             portfolio[i].exibirDados();
             System.out.println("A locação sairá por apenas: R$ " + portfolio[i].calcularValorLocacao());
             System.out.println("----------*****-------------");

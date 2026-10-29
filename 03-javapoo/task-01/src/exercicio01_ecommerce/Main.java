@@ -9,7 +9,7 @@ public class Main {
 
         // A mamãe chamou a variável para abrigar todas as filhas
 
-        produtos[0] = new ProdutoFisico("Mouse", 105.50,0.300,1.50);
+        produtos[0] = new ProdutoFisico("Mouse", 105.50,0.300,5.0);
         produtos[1] = new ProdutoDigital("Ebook TI - Trizteza & Insegurança", 10.50,0.15);
         produtos[2] = new ProdutoPromocional("Cabo tipo USBC-1",40.20);
 

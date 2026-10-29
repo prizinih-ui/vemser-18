@@ -4,13 +4,12 @@ public class IngressoMeia extends Ingresso {
     private boolean documentoComprobatorio; //Troquei de string para booleano, espero que não tenha problema. Na hora de fazer achei que
     // ficaria mais parecido com o que tem nos sites de evento
     private String documentoTipo;// Coloquei esse tópico para cumprir o requisito de string
-    private double percentualDesconto = 0.5;
+    private static double percentualDesconto = 0.5;
 
-    public IngressoMeia(String nomeEvento, double precoBase, boolean documentoComprobatorio, String documentoTipo, double percentualDesconto) {
+    public IngressoMeia(String nomeEvento, double precoBase, boolean documentoComprobatorio, String documentoTipo) {
         super(nomeEvento, precoBase);
         this.documentoComprobatorio = documentoComprobatorio;
         this.documentoTipo = documentoTipo;
-        this.percentualDesconto = percentualDesconto;
     }
 
     public String getDocumentoTipo() {

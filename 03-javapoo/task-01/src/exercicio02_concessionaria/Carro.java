@@ -1,4 +1,4 @@
-package exercicio02_folhapgto;
+package exercicio02_concessionaria;
 
 public class Carro extends Veiculo {
 
@@ -17,6 +17,16 @@ public class Carro extends Veiculo {
     public boolean isTemArCondicionado() {//Em booleano não é GET
         return temArCondicionado;
     }
+
+    @Override
+    public double calcularTaxa() {
+        double taxa = 0;
+        if (temArCondicionado) {
+            taxa += 1000;
+        }
+        return taxa;
+    }
+
     @Override                           //puxa mamãe o imposto 3% no RS
     public double calcularImposto() {
         double imposto = getPrecoBase() * 0.03; // 3% carros no RS

@@ -4,6 +4,7 @@ public class Apartamento extends Imovel {
     private int numeroAndar;
     private double valorCondominio;
 
+
     public Apartamento(String endereco, double areaTotal, double valorBaseAluguel, int numeroAndar, double valorCondominio) {
         super(endereco, areaTotal, valorBaseAluguel);
         this.numeroAndar = numeroAndar;
@@ -20,8 +21,13 @@ public class Apartamento extends Imovel {
 
     @Override
     public double calcularValorLocacao() {
-        return getValorBaseAluguel() + valorCondominio;
+        double total = getValorBaseAluguel() + valorCondominio;
+        if (numeroAndar > 3) {
+            total += 100 * (numeroAndar -3); //Cris falou que o execício é nosso - Então acrescentei uma taxa extra por cada andar acima
+        }
+        return total;
     }
+
     @Override
     public void exibirDados() {
        super.exibirDados();

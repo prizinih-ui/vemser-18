@@ -1,4 +1,4 @@
-package exercicio02_folhapgto;
+package exercicio02_concessionaria;
 
 public class Veiculo {
 
@@ -35,6 +35,9 @@ public class Veiculo {
         return precoBase * 0.03; // imposto no RS
     }
 
+    public double calcularTaxa() { //Me animei após a apresentação dos colegas e inclui mais uma taxa para calcular
+        return 0;
+    }
 
     public void exibirDados() {
         System.out.println("Marca: " + marca);

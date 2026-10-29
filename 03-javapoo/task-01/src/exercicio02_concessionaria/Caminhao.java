@@ -1,4 +1,4 @@
-package exercicio02_folhapgto;
+package exercicio02_concessionaria;
 
 public class Caminhao extends Veiculo {
     private double capacidadeCargaToneladas;
@@ -22,7 +22,7 @@ public class Caminhao extends Veiculo {
     @Override
     public double calcularImposto() {
         double imposto = getPrecoBase() * 0.01; // 1% caminhões no RS
-        if (quantidadeEixos > 2 || capacidadeCargaToneladas > 30) { // Google disse que caminhão leva entre 3 -74 toneladas
+        if (quantidadeEixos > 2 || capacidadeCargaToneladas > 30) { // Google disse que caminhão leva entre 3 -74 toneladas então coloquei se tiver eixos ou carga tem extra
             imposto += 5000;                     // coloquei 30 por vozes da minha cabeça pt.02
         }
         return imposto;                         // devolve o valor

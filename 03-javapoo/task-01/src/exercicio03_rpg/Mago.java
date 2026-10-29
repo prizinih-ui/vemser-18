@@ -3,7 +3,7 @@ package exercicio03_rpg;
 public class Mago extends Personagem {
 
     private static final int custoMana = 20;
-    private static final int danoMana = 50;
+    private static final int danoMana = 30;
     private static final int danoFraco = 5;
 
     private int mana;
@@ -22,7 +22,7 @@ public class Mago extends Personagem {
         if (mana >= custoMana) {
             mana -= custoMana;
             System.out.println(getNome() + " lança ataque especial! Gera um dano de  " + danoMana + " no adversário");
-            alvo.receberDano(danoMana);
+            alvo.receberDano(calcularDano(danoMana));
         } else {
             System.out.println(getNome() + " está sem mana suficiente! Não consegue fazer o ataque");
         }
@@ -34,7 +34,7 @@ public class Mago extends Personagem {
                 ataqueEspecial(alvo);   //Se tenho mana mando bala
             } else {
                 System.out.println(getNome() + " estava sem mana e usa apenas uma varinha da Tinker Bell");
-                alvo.receberDano(danoFraco);
+                alvo.receberDano(calcularDano(danoFraco));
             }
         }
     }

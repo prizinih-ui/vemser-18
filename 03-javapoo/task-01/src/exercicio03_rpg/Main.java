@@ -1,13 +1,16 @@
 package exercicio03_rpg;
 
+import java.util.Random;
+
 public class Main {
 
     public static void main(String[] args) {
+        Random random = new Random();
 
         Personagem[] aliados = new Personagem[3];
-        aliados [0] = new Guerreiro("Rys", 100, 8, 4);   // nome, vida, nível, armadura
-        aliados[1] = new Mago("Dumbledore", 100, 10, 50);      // nome, vida, nível, mana
-        aliados[2] = new Arqueiro("Gavião Arqueiro", 150, 5);
+        aliados[0] = new Guerreiro("Rys", 120, 8, 4);   // nome, vida, nível, armadura
+        aliados[1] = new Mago("Dumbledore", 100, 10, 60);      // nome, vida, nível, mana
+        aliados[2] = new Arqueiro("Gavião Arqueiro", 100, 5);
 
 
         System.out.println("========= ****** ALIADOS ****** =========");
@@ -15,27 +18,46 @@ public class Main {
             System.out.println(p.getNome() + " | Vida: " + p.getVida() + " | Nível: " + p.getNivel());
         }
 
-        for (int turno = 1; turno <= 3; turno++) {
-            System.out.println("\n===== TURNO " + turno + " ====="); //TURNOS DE BATALHA
+        int turno = 1;
+        while (contarVivos(aliados) > 1) {   // luta até sobrar só um
+            System.out.println("\n===== TURNO " + turno + " =====");
 
-            // cada um ataca o próximo da fila (o último ataca o primeiro)
-            for (int i = 0; i < aliados.length; i++) {
-                Personagem atacante = aliados[i];                    // quem ataca
-                Personagem alvo = aliados[(i + 1) % aliados.length];  // quem apanha
+            int inicio = random.nextInt(aliados.length);   // quem começa o turno é sorteado
+            for (int k = 0; k < aliados.length; k++) {
+                Personagem atacante = aliados[(inicio + k) % aliados.length];
 
-
-                if (atacante.estaVivo() && alvo.estaVivo()) { // se morreu não tem ataque
+                if (atacante.estaVivo() && contarVivos(aliados) > 1) {
+                    Personagem alvo = sortearAlvo(aliados, atacante, random);
                     atacante.atacar(alvo);
                 }
             }
+            turno++;
         }
 
         System.out.println("\n===== RESULTADO FINAL =====");
         for (Personagem p : aliados) {
-            String situacao = p.estaVivo() ? "Vencedor" : "GAME OVER BABY";
+            String situacao = p.estaVivo() ? "VENCEDOR" : "GAME OVER BABY";
             System.out.println(p.getNome() + " | Vida: " + p.getVida() + " | " + situacao);
         }
     }
-}
 
-//Cada um tem sua vida, mas o armazenamento que é na mãe
+    // conta quantos personagens ainda estão vivos
+    private static int contarVivos(Personagem[] lista) {
+        int vivos = 0;
+        for (Personagem p : lista) {
+            if (p.estaVivo()) {
+                vivos++;
+            }
+        }
+        return vivos;
+    }
+
+    // sorteia outro alvo
+    private static Personagem sortearAlvo(Personagem[] lista, Personagem atacante, Random random) {
+        Personagem alvo;
+        do {
+            alvo = lista[random.nextInt(lista.length)];
+        } while (!alvo.estaVivo() || alvo == atacante);
+        return alvo;
+    }
+}
