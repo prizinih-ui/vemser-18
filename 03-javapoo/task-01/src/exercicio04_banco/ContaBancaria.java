@@ -49,7 +49,7 @@ public class ContaBancaria {
     public void exibirDados() {
         System.out.println("Titular: " + titular);
         System.out.println("Conta: " + numeroConta);
-        System.out.println("Saldo: R$ " + saldo);
+        System.out.println("Saldo Atual: R$ " + saldo);
     }
 }
 
