@@ -46,6 +46,7 @@ const btnConvocar = document.getElementById("btn-carregar-api");
 function criarCard(bruxo) {
   const article = document.createElement("article");
   article.className = "card-bruxo";
+  article.dataset.casa = bruxo.house;
 
   article.innerHTML = `
     <img src="${bruxo.image}" alt="Foto de ${bruxo.name}" width="300" height="420" loading="lazy">
@@ -79,6 +80,7 @@ function renderizarVitrine() {
 
 // 3. FILTRAR POR CASA
 const botoesFiltro = document.querySelectorAll(".btn-filtro");
+const tituloVitrineEl = document.getElementById("vitrine-titulo");
 
 botoesFiltro.forEach((botao) => {
   botao.addEventListener("click", () => {
@@ -87,6 +89,10 @@ botoesFiltro.forEach((botao) => {
 
     filtroAtual = botao.dataset.filtro;
     document.body.dataset.casa = filtroAtual;
+    tituloVitrineEl.textContent =
+      filtroAtual === "todos"
+        ? "Escolha sua casa"
+        : `Bruxos da ${nomesDasCasas[filtroAtual]}`;
     quantidadeExibida = BRUXOS_POR_VEZ;
     renderizarVitrine();
   });
@@ -97,6 +103,7 @@ btnConvocar.addEventListener("click", () => {
   quantidadeExibida += BRUXOS_POR_VEZ;
   renderizarVitrine();
 });
+
 // 5. ALTO CONTRASTE E MENU DE CELULAR
 const btnContraste = document.getElementById("btn-contraste");
 const btnMenu = document.getElementById("btn-menu");
@@ -112,12 +119,14 @@ btnMenu.addEventListener("click", () => {
   btnMenu.setAttribute("aria-expanded", String(aberto));
   btnMenu.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu de navegação");
 });
+
 // 6. RODAPÉ
 const anoAtualEl = document.getElementById("ano-atual");
 
 if (anoAtualEl) {
   anoAtualEl.textContent = new Date().getFullYear();
 }
+
 // 7. FORMULÁRIO "ENVIE UMA CORUJA"
 const formCoruja = document.getElementById("form-coruja");
 const selectBruxo = document.getElementById("bruxo-favorito");
@@ -185,5 +194,6 @@ formCoruja.addEventListener("submit", (evento) => {
 
   formCoruja.reset();
 });
+
 // INICIALIZAÇÃO
 buscarPersonagens();
