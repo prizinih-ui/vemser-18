@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Peça uma cotação ou fale com o atendimento da Pitanga Saúde pelo formulário ou pelos nossos telefones."
+    />
+    <title>Cotação e atendimento | Pitanga Saúde</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <a href="#conteudo-principal" class="skip-link"
+      >Pular para o conteúdo principal</a
+    >
+
+    <header class="cabecalho">
+      <div class="barra-acessibilidade">
+        <div class="container barra-acessibilidade__conteudo">
+          <p class="barra-acessibilidade__titulo" id="titulo-acessibilidade">
+            Acessibilidade
+          </p>
+          <div
+            class="barra-acessibilidade__botoes"
+            role="group"
+            aria-labelledby="titulo-acessibilidade"
+          >
+            <button
+              type="button"
+              class="btn-util"
+              id="btn-diminuir-fonte"
+              aria-label="A-, diminuir o tamanho do texto"
+            >
+              A-
+            </button>
+            <button
+              type="button"
+              class="btn-util"
+              id="btn-aumentar-fonte"
+              aria-label="A+, aumentar o tamanho do texto"
+            >
+              A+
+            </button>
+            <button
+              type="button"
+              class="btn-util"
+              id="btn-alto-contraste"
+              aria-pressed="false"
+            >
+              Alto contraste
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container cabecalho__conteudo">
+        <a href="index.html" class="logo">
+          <img
+            src="img/logo.svg"
+            alt="Pitanga Saúde, página inicial"
+            width="196"
+            height="48"
+          />
+        </a>
+
+        <nav aria-label="Navegação principal">
+          <ul class="menu">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="planos.html">Planos e coberturas</a></li>
+            <li>
+              <a href="contato.html" aria-current="page"
+                >Cotação e atendimento</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo-principal">
+      <section class="cabecalho-pagina" aria-labelledby="titulo-pagina">
+        <div class="container">
+          <p class="sobretitulo">Cotação e atendimento</p>
+          <h1 id="titulo-pagina">Como podemos ajudar?</h1>
+          <p>
+            Preencha o formulário para pedir uma cotação ou falar com o
+            atendimento. Uma pessoa da nossa equipe responde em até 2 dias
+            úteis.
+          </p>
+        </div>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-formulario">
+        <div class="container contato__grade">
+          <div class="formulario-caixa">
+            <h2 id="titulo-formulario">Formulário de contato</h2>
+            <p class="aviso-obrigatorio">
+              Campos marcados com <span aria-hidden="true">*</span> são
+              obrigatórios.
+            </p>
+
+            <form id="form-contato" novalidate>
+              <fieldset>
+                <legend>Seus dados</legend>
+
+                <div class="campo">
+                  <label for="nome"
+                    >Nome completo <span aria-hidden="true">*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    autocomplete="name"
+                    required
+                    aria-required="true"
+                    minlength="3"
+                    aria-describedby="erro-nome"
+                  />
+                  <p class="mensagem-erro" id="erro-nome"></p>
+                </div>
+
+                <div class="campo">
+                  <label for="email"
+                    >E-mail <span aria-hidden="true">*</span></label
+                  >
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    autocomplete="email"
+                    inputmode="email"
+                    required
+                    aria-required="true"
+                    aria-describedby="dica-email erro-email"
+                  />
+                  <p class="dica" id="dica-email">Exemplo: nome@email.com</p>
+                  <p class="mensagem-erro" id="erro-email"></p>
+                </div>
+
+                <div class="campo">
+                  <label for="telefone"
+                    >Telefone com DDD <span aria-hidden="true">*</span></label
+                  >
+                  <input
+                    type="tel"
+                    id="telefone"
+                    name="telefone"
+                    autocomplete="tel"
+                    inputmode="numeric"
+                    required
+                    aria-required="true"
+                    pattern="[0-9]{10,11}"
+                    aria-describedby="dica-telefone erro-telefone"
+                  />
+                  <p class="dica" id="dica-telefone">
+                    Somente números. Exemplo: 51999998888
+                  </p>
+                  <p class="mensagem-erro" id="erro-telefone"></p>
+                </div>
+
+                <div class="campo">
+                  <label for="nascimento"
+                    >Ano de nascimento <span aria-hidden="true">*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="nascimento"
+                    name="nascimento"
+                    autocomplete="bday-year"
+                    inputmode="numeric"
+                    required
+                    aria-required="true"
+                    pattern="(19|20)[0-9]{2}"
+                    aria-describedby="dica-nascimento erro-nascimento"
+                  />
+                  <p class="dica" id="dica-nascimento">
+                    Usamos para calcular a faixa de preço. Exemplo: 1990
+                  </p>
+                  <p class="mensagem-erro" id="erro-nascimento"></p>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>
+                  Motivo do contato <span aria-hidden="true">*</span>
+                </legend>
+                <div class="opcoes">
+                  <label
+                    ><input
+                      type="radio"
+                      name="motivo"
+                      value="cotacao"
+                      required
+                    />
+                    Quero uma cotação</label
+                  >
+                  <label
+                    ><input type="radio" name="motivo" value="cobertura" />
+                    Tenho dúvida sobre cobertura</label
+                  >
+                  <label
+                    ><input type="radio" name="motivo" value="beneficiario" />
+                    Já sou beneficiário</label
+                  >
+                  <label
+                    ><input type="radio" name="motivo" value="ouvidoria" />
+                    Ouvidoria</label
+                  >
+                </div>
+                <p class="mensagem-erro" id="erro-motivo"></p>
+              </fieldset>
+
+              <div class="campo">
+                <label for="modalidade">Modalidade de interesse</label>
+                <select
+                  id="modalidade"
+                  name="modalidade"
+                  aria-describedby="dica-modalidade"
+                >
+                  <option value="">Ainda não sei</option>
+                  <option value="individual">Individual</option>
+                  <option value="familiar">Familiar</option>
+                  <option value="empresarial">Empresarial</option>
+                </select>
+                <p class="dica" id="dica-modalidade">
+                  Opcional. Se tiver dúvida, nossa equipe ajuda a escolher.
+                </p>
+              </div>
+
+              <div class="campo">
+                <label for="mensagem">Mensagem</label>
+                <textarea
+                  id="mensagem"
+                  name="mensagem"
+                  rows="4"
+                  aria-describedby="dica-mensagem"
+                ></textarea>
+                <p class="dica" id="dica-mensagem">
+                  Opcional. Conte o que você precisa, se quiser.
+                </p>
+              </div>
+
+              <div class="campo campo--caixa">
+                <label>
+                  <input
+                    type="checkbox"
+                    id="consentimento"
+                    name="consentimento"
+                    required
+                    aria-required="true"
+                    aria-describedby="erro-consentimento"
+                  />
+                  <span
+                    >Autorizo a Pitanga Saúde a usar meus dados somente para
+                    responder a este contato.
+                    <span aria-hidden="true">*</span></span
+                  >
+                </label>
+                <p class="mensagem-erro" id="erro-consentimento"></p>
+              </div>
+
+              <button type="submit" class="btn btn--primario">Enviar</button>
+            </form>
+
+            <div
+              id="retorno-formulario"
+              class="retorno"
+              role="status"
+              tabindex="-1"
+              hidden
+            ></div>
+          </div>
+
+          <aside
+            class="contato__lateral"
+            aria-labelledby="titulo-outros-canais"
+          >
+            <h2 id="titulo-outros-canais">Prefere ligar?</h2>
+            <h3>Central de atendimento</h3>
+            <p>
+              <a href="tel:08007772026">0800 777 2026</a><br />24 horas, todos
+              os dias
+            </p>
+            <h3>Ouvidoria</h3>
+            <p>
+              <a href="tel:08007772027">0800 777 2027</a><br />Segunda a sexta,
+              das 8h às 18h
+            </p>
+            <h3>Emergência</h3>
+            <p>
+              Em caso de risco à vida, ligue para o
+              <a href="tel:192">SAMU (192)</a>.
+            </p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container rodape__grade">
+        <div>
+          <p class="rodape__marca">Pitanga Saúde</p>
+          <p>
+            Operadora fictícia criada para fins de estudo no programa Vem Ser
+            DBC. Registro ANS ilustrativo nº 000000.
+          </p>
+        </div>
+        <div>
+          <p class="rodape__titulo">Canais</p>
+          <p>
+            Emergência e atendimento 24h:
+            <a href="tel:08007772026">0800 777 2026</a><br />
+            Ouvidoria: <a href="tel:08007772027">0800 777 2027</a>
+          </p>
+        </div>
+      </div>
+      <p class="container rodape__copyright">
+        &copy; <span id="ano-atual">2026</span> Pitanga Saúde. Todos os direitos
+        reservados.
+      </p>
+    </footer>
+  </body>
+</html>
