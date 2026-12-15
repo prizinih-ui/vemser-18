@@ -6,9 +6,11 @@
 
 // 1. BUSCAR OS BRUXOS NA API
 const URL_API = "https://hp-api.onrender.com/api/characters";
+const BRUXOS_POR_VEZ = 6;
 
 let personagens = [];
 let filtroAtual = "todos";
+let quantidadeExibida = BRUXOS_POR_VEZ;
 
 const nomesDasCasas = {
   Gryffindor: "Grifinória",
@@ -38,6 +40,7 @@ async function buscarPersonagens() {
 // 2. DESENHAR OS CARDS NA VITRINE
 const listaPersonagensEl = document.getElementById("lista-personagens");
 const statusVitrineEl = document.getElementById("status-vitrine");
+const btnConvocar = document.getElementById("btn-carregar-api");
 
 function criarCard(bruxo) {
   const article = document.createElement("article");
@@ -61,13 +64,16 @@ function renderizarVitrine() {
       ? personagens
       : personagens.filter((bruxo) => bruxo.house === filtroAtual);
 
+  const visiveis = filtrados.slice(0, quantidadeExibida);
+
   listaPersonagensEl.innerHTML = "";
 
-  filtrados.forEach((bruxo) => {
+  visiveis.forEach((bruxo) => {
     listaPersonagensEl.appendChild(criarCard(bruxo));
   });
 
-  statusVitrineEl.textContent = `Exibindo ${filtrados.length} bruxos.`;
+  statusVitrineEl.textContent = `Exibindo ${visiveis.length} de ${filtrados.length} bruxos.`;
+  btnConvocar.hidden = visiveis.length >= filtrados.length;
 }
 
 // 3. FILTRAR POR CASA
@@ -80,8 +86,15 @@ botoesFiltro.forEach((botao) => {
 
     filtroAtual = botao.dataset.filtro;
     document.body.dataset.casa = filtroAtual;
+    quantidadeExibida = BRUXOS_POR_VEZ;
     renderizarVitrine();
   });
+});
+
+// 4. CONVOCAR MAIS BRUXOS
+btnConvocar.addEventListener("click", () => {
+  quantidadeExibida += BRUXOS_POR_VEZ;
+  renderizarVitrine();
 });
 
 // INICIALIZAÇÃO
