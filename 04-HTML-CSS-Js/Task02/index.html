@@ -108,11 +108,12 @@
         class="vitrine container"
         aria-labelledby="vitrine-titulo"
       >
-        <div class="vitrine-header">
+                <div class="vitrine-header">
           <div>
-            <h2 id="vitrine-titulo">Amigos esperando por um lar</h2>
+            <h2 id="vitrine-titulo">Escolha sua casa</h2>
             <p>
-              Filtre por espécie ou busque novos amigos em tempo real via API.
+              Filtre os bruxos por casa ou convoque novos personagens direto
+              do Grimório.
             </p>
           </div>
 
@@ -120,12 +121,12 @@
           <div
             class="controles-vitrine"
             role="region"
-            aria-label="Filtros de animais"
+            aria-label="Filtros de personagens"
           >
             <div
               class="filtros-grupo"
               role="group"
-              aria-label="Filtrar por espécie"
+              aria-label="Filtrar por casa"
             >
               <button
                 type="button"
@@ -133,28 +134,44 @@
                 data-filtro="todos"
                 aria-pressed="true"
               >
-                Todos
+                Todas
               </button>
               <button
                 type="button"
                 class="btn-filtro"
-                data-filtro="cachorro"
+                data-filtro="Gryffindor"
                 aria-pressed="false"
               >
-                Cães
+                Grifinória
               </button>
               <button
                 type="button"
                 class="btn-filtro"
-                data-filtro="gato"
+                data-filtro="Slytherin"
                 aria-pressed="false"
               >
-                Gatos
+                Sonserina
+              </button>
+              <button
+                type="button"
+                class="btn-filtro"
+                data-filtro="Ravenclaw"
+                aria-pressed="false"
+              >
+                Corvinal
+              </button>
+              <button
+                type="button"
+                class="btn-filtro"
+                data-filtro="Hufflepuff"
+                aria-pressed="false"
+              >
+                Lufa-Lufa
               </button>
             </div>
 
             <button type="button" id="btn-carregar-api" class="btn-secondary">
-              + Buscar novos amigos (API)
+              + Convocar mais bruxos
             </button>
           </div>
         </div>
