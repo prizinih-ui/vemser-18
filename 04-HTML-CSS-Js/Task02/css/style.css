@@ -1,44 +1,44 @@
+/* 1. VARIÁVEIS E TEMA (WCAG AA) */
 
-   /* 1. VARIÁVEIS E TEMA (WCAG AA) */
-  
 :root {
-  --cor-primaria: #4B287B;      
+  --cor-primaria: #4b287b;
   --cor-primaria-hover: #361b5c;
-  --cor-destaque: #D9480F;      
-  --cor-fundo: #F8F9FA;
-  --cor-superficie: #FFFFFF;
-  --cor-texto: #1E1E24;
+  --cor-destaque: #d9480f;
+  --cor-fundo: #f8f9fa;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1e1e24;
   --cor-texto-suave: #495057;
-  --cor-borda: #CED4DA;
-  --cor-erro: #C92A2A;
-  --cor-sucesso: #2B8A3E;
-  --foco-anel: #FF5722;
+  --cor-borda: #ced4da;
+  --cor-erro: #c92a2a;
+  --cor-sucesso: #2b8a3e;
+  --foco-anel: #ff5722;
   --radius: 8px;
   --sombra: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 /* Tema Alto Contraste (Acessibilidade) */
 body.alto-contraste {
-  --cor-primaria: #FFD43B;
-  --cor-primaria-hover: #FCC419;
-  --cor-destaque: #FF922B;
+  --cor-primaria: #ffd43b;
+  --cor-primaria-hover: #fcc419;
+  --cor-destaque: #ff922b;
   --cor-fundo: #000000;
   --cor-superficie: #121212;
-  --cor-texto: #FFFFFF;
-  --cor-texto-suave: #E9ECEF;
-  --cor-borda: #FFFFFF;
-  --cor-erro: #FF6B6B;
-  --cor-sucesso: #51CF66;
+  --cor-texto: #ffffff;
+  --cor-texto-suave: #e9ecef;
+  --cor-borda: #ffffff;
+  --cor-erro: #ff6b6b;
+  --cor-sucesso: #51cf66;
 }
 
 body.alto-contraste .btn-primary {
   color: #000000;
 }
 
+/* 2. RESET E UTILITÁRIOS DE ACESSIBILIDADE */
 
-   /* 2. RESET E UTILITÁRIOS DE ACESSIBILIDADE */
-  
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -49,7 +49,12 @@ html {
 }
 
 body {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
   background-color: var(--cor-fundo);
   color: var(--cor-texto);
   line-height: 1.6;
@@ -103,9 +108,8 @@ main {
   padding: 0 1.25rem;
 }
 
+/* 3. HEADER E NAVEGAÇÃO */
 
-   /* 3. HEADER E NAVEGAÇÃO */
-  
 .header {
   background-color: var(--cor-superficie);
   border-bottom: 1px solid var(--cor-borda);
@@ -171,10 +175,12 @@ main {
   text-decoration: underline;
 }
 
+/* 4. BOTÕES */
 
-   /* 4. BOTÕES */
-   
-.btn-primary, .btn-secondary, .btn-outline, .btn-filtro {
+.btn-primary,
+.btn-secondary,
+.btn-outline,
+.btn-filtro {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -185,12 +191,14 @@ main {
   cursor: pointer;
   text-decoration: none;
   border: 2px solid transparent;
-  transition: transform 0.15s ease, background-color 0.2s ease;
+  transition:
+    transform 0.15s ease,
+    background-color 0.2s ease;
 }
 
 .btn-primary {
   background-color: var(--cor-primaria);
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .btn-primary:hover {
@@ -199,7 +207,7 @@ main {
 
 .btn-secondary {
   background-color: var(--cor-destaque);
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .btn-outline {
@@ -218,7 +226,7 @@ main {
 
 .btn-filtro.ativo {
   background-color: var(--cor-primaria);
-  color: #FFFFFF;
+  color: #ffffff;
   border-color: var(--cor-primaria);
 }
 
@@ -232,29 +240,31 @@ body.alto-contraste .btn-filtro.ativo {
   align-items: center;
   justify-content: center;
   background-color: #c4ee07;
-  color: #0B2E13;
+  color: #0b2e13;
   padding: 0.42rem 0.9rem;
   border-radius: var(--radius);
   font-weight: 700;
   font-size: 0.9rem;
   text-decoration: none;
   border: 2px solid transparent;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .nav-list .btn-whatsapp:hover {
   background-color: #3d5314;
-  color: #FFFFFF;
+  color: #ffffff;
   text-decoration: none;
 }
 
 body.alto-contraste .nav-list .btn-whatsapp {
-  background-color: #51CF66;
+  background-color: #51cf66;
   color: #000000;
 }
 
-   /* 5. HERO E VITRINE DE CARDS */
-  
+/* 5. HERO E VITRINE DE CARDS */
+
 .hero {
   padding: 3rem 0;
   background-color: var(--cor-superficie);
@@ -333,7 +343,7 @@ body.alto-contraste .nav-list .btn-whatsapp {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  background-color: #E9ECEF;
+  background-color: #e9ecef;
 }
 
 .card-corpo {
@@ -351,8 +361,8 @@ body.alto-contraste .nav-list .btn-whatsapp {
   text-transform: uppercase;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
-  background-color: #EDE9FE;
-  color: #4B287B;
+  background-color: #ede9fe;
+  color: #4b287b;
 }
 
 .card-corpo h3 {
@@ -370,9 +380,8 @@ body.alto-contraste .nav-list .btn-whatsapp {
   width: 100%;
 }
 
+/* 6. FORMULÁRIO AVANÇADO */
 
-   /* 6. FORMULÁRIO AVANÇADO */
-  
 .secao-form {
   padding: 3.5rem 0;
   background-color: var(--cor-superficie);
@@ -423,7 +432,8 @@ legend {
   margin-bottom: 0;
 }
 
-label, .label-grupo {
+label,
+.label-grupo {
   font-weight: 600;
   font-size: 0.95rem;
 }
@@ -443,7 +453,8 @@ textarea {
   color: var(--cor-texto);
 }
 
-input::placeholder, textarea::placeholder {
+input::placeholder,
+textarea::placeholder {
   color: #595959; /* contraste superior ao padrão do navegador */
 }
 
@@ -519,9 +530,8 @@ input[type="checkbox"] {
   color: var(--cor-texto-suave);
 }
 
+/* 7. RESPONSIVIDADE (DESKTOP >= 768px) */
 
-   /* 7. RESPONSIVIDADE (DESKTOP >= 768px) */
-   
 @media (min-width: 768px) {
   .menu-toggle {
     display: none;
