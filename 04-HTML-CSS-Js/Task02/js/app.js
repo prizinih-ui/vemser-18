@@ -32,6 +32,7 @@ async function buscarPersonagens() {
 
     console.log("Bruxos com foto e casa:", personagens.length);
     renderizarVitrine();
+    preencherSelectBruxos();
   } catch (erro) {
     console.error("Erro ao buscar os bruxos:", erro);
   }
@@ -117,5 +118,72 @@ const anoAtualEl = document.getElementById("ano-atual");
 if (anoAtualEl) {
   anoAtualEl.textContent = new Date().getFullYear();
 }
+// 7. FORMULÁRIO "ENVIE UMA CORUJA"
+const formCoruja = document.getElementById("form-coruja");
+const selectBruxo = document.getElementById("bruxo-favorito");
+const feedbackEl = document.getElementById("feedback-formulario");
+
+function preencherSelectBruxos() {
+  personagens.forEach((bruxo) => {
+    const opcao = document.createElement("option");
+    opcao.value = bruxo.name;
+    opcao.textContent = `${bruxo.name} (${nomesDasCasas[bruxo.house]})`;
+    selectBruxo.appendChild(opcao);
+  });
+}
+
+const regras = [
+  { seletor: "#nome", erroId: "erro-nome", mensagem: "Informe seu nome completo, com pelo menos 3 letras." },
+  { seletor: "#email", erroId: "erro-email", mensagem: "Informe um e-mail válido, como hermione@hogwarts.com." },
+  { seletor: "#telefone", erroId: "erro-telefone", mensagem: "Informe só números, com DDD (10 ou 11 dígitos)." },
+  { seletor: 'input[name="casa"]', erroId: "erro-casa", mensagem: "Escolha a sua casa." },
+  { seletor: "#bruxo-favorito", erroId: "erro-bruxo", mensagem: "Escolha o seu bruxo favorito." },
+  { seletor: "#mensagem", erroId: "erro-mensagem", mensagem: "Escreva uma mensagem com pelo menos 15 caracteres." },
+  { seletor: "#termo", erroId: "erro-termo", mensagem: "Você precisa jurar solenemente para enviar a coruja." },
+];
+
+function validarFormulario() {
+  let primeiroInvalido = null;
+
+  regras.forEach((regra) => {
+    const campo = document.querySelector(regra.seletor);
+    const erro = document.getElementById(regra.erroId);
+
+    if (campo.checkValidity()) {
+      campo.removeAttribute("aria-invalid");
+      erro.textContent = "";
+    } else {
+      campo.setAttribute("aria-invalid", "true");
+      erro.textContent = regra.mensagem;
+
+      if (!primeiroInvalido) {
+        primeiroInvalido = campo;
+      }
+    }
+  });
+
+  if (primeiroInvalido) {
+    primeiroInvalido.focus();
+    return false;
+  }
+
+  return true;
+}
+
+formCoruja.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  feedbackEl.hidden = true;
+
+  if (!validarFormulario()) {
+    return;
+  }
+
+  const dados = new FormData(formCoruja);
+  feedbackEl.textContent = `Coruja enviada, ${dados.get("nome")}! Em breve você receberá uma resposta pelo WhatsApp.`;
+  feedbackEl.hidden = false;
+  feedbackEl.focus();
+
+  formCoruja.reset();
+});
 // INICIALIZAÇÃO
 buscarPersonagens();
