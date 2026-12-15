@@ -96,6 +96,20 @@ btnConvocar.addEventListener("click", () => {
   quantidadeExibida += BRUXOS_POR_VEZ;
   renderizarVitrine();
 });
+// 5. ALTO CONTRASTE E MENU DE CELULAR
+const btnContraste = document.getElementById("btn-contraste");
+const btnMenu = document.getElementById("btn-menu");
+const menuLista = document.getElementById("menu-lista");
 
+btnContraste.addEventListener("click", () => {
+  const ativo = document.body.classList.toggle("alto-contraste");
+  btnContraste.setAttribute("aria-pressed", String(ativo));
+});
+
+btnMenu.addEventListener("click", () => {
+  const aberto = menuLista.classList.toggle("aberto");
+  btnMenu.setAttribute("aria-expanded", String(aberto));
+  btnMenu.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu de navegação");
+});
 // INICIALIZAÇÃO
 buscarPersonagens();
