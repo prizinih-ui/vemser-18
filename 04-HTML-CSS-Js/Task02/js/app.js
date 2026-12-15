@@ -111,5 +111,11 @@ btnMenu.addEventListener("click", () => {
   btnMenu.setAttribute("aria-expanded", String(aberto));
   btnMenu.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu de navegação");
 });
+// 6. RODAPÉ
+const anoAtualEl = document.getElementById("ano-atual");
+
+if (anoAtualEl) {
+  anoAtualEl.textContent = new Date().getFullYear();
+}
 // INICIALIZAÇÃO
 buscarPersonagens();
