@@ -1,109 +1,268 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
-    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-    <!-- Ícone do site em svg -->
-    <!-- Link de fontes -->
+    <meta
+      name="description"
+      content="Pitanga Saúde: plano de saúde com atendimento humano, rede perto de você e canais de emergência 24 horas."
+    />
+    <title>Pitanga Saúde | Cuidado de perto</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/style.css" />
-    <title>Cursos Online - Hub - Página Acessível</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
   </head>
   <body>
-    <section>
-      <!-- link de âncora -->
-      <a href="#conteudo-principal" class="skip-link"
-        >Pular para o conteúdo principal</a
-      >
-      <!-- tag para cabeçalho do site, que contém o menu de navegação principal. 
-       O elemento <header> é um elemento semântico que representa uma seção introdutória ou um conjunto de informações de navegação. 
-        Ele pode conter elementos como logotipos, títulos, menus de navegação e outros elementos relacionados à introdução do conteúdo da página.  -->
-      <header class="container">
-        <!-- tag para barra de navegação -->
-        <nav aria-label="Menu principal">
-          <a href="#" class="logo"> 
-            <img src="./img/logo.jpeg" alt="Logo do Hub de Cursos Online" width="140" height="140"/>
-            Cursos Online</a>
-          <a href="#sobre">Sobre</a>
-        </nav>
-        <!-- Barra de Acessibilidade -->
-        <div class="barra-acessibilidade">
-          <button type="button" id="btn-aumentar-fonte" aria-label="Aumentar tamanho da fonte">
-            A+
-          </button>
-          <button type="button" id="btn-diminuir-fonte" aria-label="Diminuir tamanho da fonte">
-            A-
-          </button>
+    <a href="#conteudo-principal" class="skip-link"
+      >Pular para o conteúdo principal</a
+    >
+
+    <header class="cabecalho">
+      <div class="barra-acessibilidade">
+        <div class="container barra-acessibilidade__conteudo">
+          <p class="barra-acessibilidade__titulo" id="titulo-acessibilidade">
+            Acessibilidade
+          </p>
+          <div
+            class="barra-acessibilidade__botoes"
+            role="group"
+            aria-labelledby="titulo-acessibilidade"
+          >
+            <button
+              type="button"
+              class="btn-util"
+              id="btn-diminuir-fonte"
+              aria-label="A-, diminuir o tamanho do texto"
+            >
+              A-
+            </button>
+            <button
+              type="button"
+              class="btn-util"
+              id="btn-aumentar-fonte"
+              aria-label="A+, aumentar o tamanho do texto"
+            >
+              A+
+            </button>
+            <button
+              type="button"
+              class="btn-util"
+              id="btn-alto-contraste"
+              aria-pressed="false"
+            >
+              Alto contraste
+            </button>
           </div>
-      </header>
+        </div>
+      </div>
 
-      <!--o conteúdo principal  -->
-      <main id="conteudo-principal" class="container">
-        <h1>Bem-vindo ao Hub de Cursos Online</h1>
-        <p>
-          Explore uma variedade de cursos online para aprimorar suas habilidades
-          e expandir seu conhecimento.
-        </p>
-
-        <!--Imagem do banner-->
-       <figure class="destaque-imagem">
+      <div class="container cabecalho__conteudo">
+        <a href="index.html" class="logo">
           <img
-          id="imagem-curso"
-            src="./img/banner-cursos.jpeg"
-            alt="Imagem de um estudante assistindo a uma aula online em um laptop"
-            width="800"
-            height="400"
+            src="img/logo.svg"
+            alt="Pitanga Saúde, página inicial"
+            width="196"
+            height="48"
           />
-          <button type="button" id="btn-filtro-imagem" aria-label="Alternar filtro de imagem" aria-pressed="false">
-            Alternar Tema
-          <figcaption>Aprenda no seu próprio ritmo com nossos cursos online.</figcaption>
+        </a>
 
-        </figure>
-        <form aria-labelledby="titulo-form">
-          <h2 id="titulo-form">Inscreva-se para receber novidades</h2>
-          <label for="nome">Nome:</label>
-          <input
-            type="text"
-            id="nome"
-            name="nome"
-            placeholder="Digite o seu nome"
-            required
-          />
+        <nav aria-label="Navegação principal">
+          <ul class="menu">
+            <li><a href="index.html" aria-current="page">Início</a></li>
+            <li><a href="planos.html">Planos e coberturas</a></li>
+            <li><a href="contato.html">Cotação e atendimento</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
 
-          <label for="email">Email:</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            autocomplete="email"
-            placeholder="Digite o seu email"
-            required
-          />
+    <main id="conteudo-principal">
+      <section class="hero" aria-labelledby="titulo-pagina">
+        <div class="container hero__grade">
+          <div class="hero__texto">
+            <p class="sobretitulo">
+              Plano de saúde para quem gosta de ser ouvido
+            </p>
+            <h1 id="titulo-pagina">
+              Cuidado de perto, do jeito que você precisa
+            </h1>
+            <p class="hero__resumo">
+              Na Pitanga Saúde, cada beneficiário tem uma equipe de referência
+              que conhece o seu histórico. Você fala com gente, e não com um
+              labirinto de menus.
+            </p>
+            <div class="hero__acoes">
+              <a href="contato.html" class="btn btn--primario"
+                >Pedir uma cotação</a
+              >
+              <a href="planos.html" class="btn btn--secundario"
+                >Conhecer os planos</a
+              >
+            </div>
+          </div>
 
-          <button type="submit">Inscrever-se</button>
-        </form>
-      </main>
+          <figure class="figura-banner">
+            <img
+              id="imagem-banner"
+              src="img/banner-atendimento.jpg"
+              alt="Médica conversando com uma paciente idosa em um consultório iluminado, as duas sorrindo"
+              width="1200"
+              height="800"
+            />
+            <figcaption>
+              <span
+                >Consultas sem pressa: 30 minutos reservados para você.</span
+              >
+              <button
+                type="button"
+                class="btn-util"
+                id="btn-filtro-imagem"
+                aria-pressed="false"
+              >
+                Ver imagem em tons de cinza
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
-      <footer>
-        <small
-          >&copy; 2024 - <span id="ano-atual"></span> Hub de Cursos Online. Todos os direitos
-          reservados.</small
-        >
+      <section class="faixa-emergencia" aria-labelledby="titulo-emergencia">
+        <div class="container faixa-emergencia__conteudo">
+          <h2 id="titulo-emergencia">Emergência 24 horas</h2>
+          <p>
+            Em caso de risco à vida, ligue para o
+            <a href="tel:192">SAMU (192)</a>. Para orientação da nossa equipe
+            médica, ligue para <a href="tel:08007772026">0800 777 2026</a>,
+            todos os dias, a qualquer hora.
+          </p>
+        </div>
+      </section>
 
-        <script>
-            document.getElementById("ano-atual").textContent = new Date().getFullYear();
-        </script>
-      </footer>
-    </section>
-    <!-- defer garante q o DOM seja carregado antes do script, 
-    evitando erros de referência a elementos que ainda não existem na página. -->
-    <script src="./js/script.js" defer></script>
+      <section class="secao" aria-labelledby="titulo-diferenciais">
+        <div class="container">
+          <h2 id="titulo-diferenciais">Por que escolher a Pitanga</h2>
+          <ul class="diferenciais">
+            <li>
+              <h3>Equipe de referência</h3>
+              <p>
+                Um médico de família e uma enfermeira acompanham você e
+                organizam os encaminhamentos para especialistas.
+              </p>
+            </li>
+            <li>
+              <h3>Rede perto de casa</h3>
+              <p>
+                Clínicas, laboratórios e hospitais escolhidos para que nenhum
+                atendimento de rotina fique a mais de 20 minutos de você.
+              </p>
+            </li>
+            <li>
+              <h3>Telemedicina sem custo extra</h3>
+              <p>
+                Consultas por vídeo das 7h às 23h, com receita e pedido de exame
+                enviados direto para o seu celular.
+              </p>
+            </li>
+            <li>
+              <h3>Contrato em linguagem clara</h3>
+              <p>
+                Carências, coberturas e reajustes explicados sem letras miúdas.
+                Na dúvida, é só perguntar.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section
+        class="secao secao--alternada"
+        aria-labelledby="titulo-como-funciona"
+      >
+        <div class="container">
+          <h2 id="titulo-como-funciona">Como funciona o atendimento</h2>
+          <ol class="etapas">
+            <li>
+              <h3>Você entra em contato</h3>
+              <p>
+                Pelo aplicativo, pelo telefone ou pelo formulário de
+                atendimento.
+              </p>
+            </li>
+            <li>
+              <h3>A sua equipe responde</h3>
+              <p>
+                Em até 2 horas úteis, alguém que conhece o seu histórico
+                retorna.
+              </p>
+            </li>
+            <li>
+              <h3>O cuidado continua</h3>
+              <p>
+                Consultas, exames e retornos ficam organizados em um só lugar.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-canais">
+        <div class="container">
+          <h2 id="titulo-canais">Fale com a gente</h2>
+          <div class="canais">
+            <div class="canal">
+              <h3>Central de atendimento</h3>
+              <p>
+                <a href="tel:08007772026">0800 777 2026</a><br />
+                24 horas, todos os dias
+              </p>
+            </div>
+            <div class="canal">
+              <h3>Ouvidoria</h3>
+              <p>
+                <a href="tel:08007772027">0800 777 2027</a><br />
+                Segunda a sexta, das 8h às 18h
+              </p>
+            </div>
+            <div class="canal">
+              <h3>Atendimento por escrito</h3>
+              <p>
+                <a href="contato.html">Formulário de atendimento</a><br />
+                Resposta em até 2 dias úteis
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container rodape__grade">
+        <div>
+          <p class="rodape__marca">Pitanga Saúde</p>
+          <p>
+            Operadora fictícia criada para fins de estudo no programa Vem Ser
+            DBC. Registro ANS ilustrativo nº 000000.
+          </p>
+        </div>
+        <div>
+          <p class="rodape__titulo">Canais</p>
+          <p>
+            Emergência e atendimento 24h:
+            <a href="tel:08007772026">0800 777 2026</a><br />
+            Ouvidoria: <a href="tel:08007772027">0800 777 2027</a>
+          </p>
+        </div>
+      </div>
+      <p class="container rodape__copyright">
+        &copy; <span id="ano-atual">2026</span> Pitanga Saúde. Todos os direitos
+        reservados.
+      </p>
+    </footer>
   </body>
 </html>
