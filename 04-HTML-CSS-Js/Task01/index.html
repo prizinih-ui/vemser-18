@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Pitanga Saúde: plano de saúde com atendimento humano, rede perto de você e canais de emergência 24 horas."
+    />
+    <title>Pitanga Saúde | Cuidado de perto</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <a href="#conteudo-principal" class="skip-link"
+      >Pular para o conteúdo principal</a
+    >
+
+    <header class="cabecalho">
+      <div class="barra-acessibilidade">
+        <div class="container barra-acessibilidade__conteudo">
+          <p class="barra-acessibilidade__titulo" id="titulo-acessibilidade">
+            Acessibilidade
+          </p>
+          <div
+            class="barra-acessibilidade__botoes"
+            role="group"
+            aria-labelledby="titulo-acessibilidade"
+          >
+            <button
+              type="button"
+              class="btn-util"
+              id="btn-diminuir-fonte"
+              aria-label="A-, diminuir o tamanho do texto"
+            >
+              A-
+            </button>
+            <button
+              type="button"
+              class="btn-util"
+              id="btn-aumentar-fonte"
+              aria-label="A+, aumentar o tamanho do texto"
+            >
+              A+
+            </button>
+            <button
+              type="button"
+              class="btn-util"
+              id="btn-alto-contraste"
+              aria-pressed="false"
+            >
+              Alto contraste
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container cabecalho__conteudo">
+        <a href="index.html" class="logo">
+          <img
+            src="img/logo.svg"
+            alt="Pitanga Saúde, página inicial"
+            width="196"
+            height="48"
+          />
+        </a>
+
+        <nav aria-label="Navegação principal">
+          <ul class="menu">
+            <li><a href="index.html" aria-current="page">Início</a></li>
+            <li><a href="planos.html">Planos e coberturas</a></li>
+            <li><a href="contato.html">Cotação e atendimento</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo-principal">
+      <section class="hero" aria-labelledby="titulo-pagina">
+        <div class="container hero__grade">
+          <div class="hero__texto">
+            <p class="sobretitulo">
+              Plano de saúde para quem gosta de ser ouvido
+            </p>
+            <h1 id="titulo-pagina">
+              Cuidado de perto, do jeito que você precisa
+            </h1>
+            <p class="hero__resumo">
+              Na Pitanga Saúde, cada beneficiário tem uma equipe de referência
+              que conhece o seu histórico. Você fala com gente, e não com um
+              labirinto de menus.
+            </p>
+            <div class="hero__acoes">
+              <a href="contato.html" class="btn btn--primario"
+                >Pedir uma cotação</a
+              >
+              <a href="planos.html" class="btn btn--secundario"
+                >Conhecer os planos</a
+              >
+            </div>
+          </div>
+
+          <figure class="figura-banner">
+            <img
+              id="imagem-banner"
+              src="img/banner-atendimento.jpeg"
+              alt="Médica conversando com uma paciente idosa em um consultório iluminado, as duas sorrindo"
+              width="1200"
+              height="800"
+              fetchpriority="high"
+            />
+            <figcaption>
+              <span
+                >Consultas sem pressa: 30 minutos reservados para você.</span
+              >
+              <button
+                type="button"
+                class="btn-util"
+                id="btn-filtro-imagem"
+                aria-pressed="false"
+              >
+                Ver imagem em tons de cinza
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="faixa-emergencia" aria-labelledby="titulo-emergencia">
+        <div class="container faixa-emergencia__conteudo">
+          <h2 id="titulo-emergencia">Emergência 24 horas</h2>
+          <p>
+            Em caso de risco à vida, ligue para o
+            <a href="tel:192">SAMU (192)</a>. Para orientação da nossa equipe
+            médica, ligue para <a href="tel:08007772026">0800 777 2026</a>,
+            todos os dias, a qualquer hora.
+          </p>
+        </div>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-diferenciais">
+        <div class="container">
+          <h2 id="titulo-diferenciais">Por que escolher a Pitanga</h2>
+          <ul class="diferenciais">
+            <li>
+              <span class="diferencial__icone" aria-hidden="true">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="9" cy="8" r="3.2" />
+                  <path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" />
+                  <circle cx="17" cy="9" r="2.4" />
+                  <path d="M16 14.2c2.4.1 4 1.6 4.5 4.3" />
+                </svg>
+              </span>
+              <h3>Equipe de referência</h3>
+              <p>
+                Um médico de família e uma enfermeira acompanham você e
+                organizam os encaminhamentos para especialistas.
+              </p>
+            </li>
+            <li>
+              <span class="diferencial__icone" aria-hidden="true">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"
+                  />
+                  <path d="M9.5 10.8 12 8.6l2.5 2.2V13h-5z" />
+                </svg>
+              </span>
+              <h3>Rede perto de casa</h3>
+              <p>
+                Clínicas, laboratórios e hospitais escolhidos para que nenhum
+                atendimento de rotina fique a mais de 20 minutos de você.
+              </p>
+            </li>
+            <li>
+              <span class="diferencial__icone" aria-hidden="true">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="4.5" width="18" height="12" rx="2" />
+                  <path d="M8 20h8M12 16.5V20M12 8v5M9.5 10.5h5" />
+                </svg>
+              </span>
+              <h3>Telemedicina sem custo extra</h3>
+              <p>
+                Consultas por vídeo das 7h às 23h, com receita e pedido de exame
+                enviados direto para o seu celular.
+              </p>
+            </li>
+            <li>
+              <span class="diferencial__icone" aria-hidden="true">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M14 3.5H7a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-12z"
+                  />
+                  <path d="M14 3.5v4h4" />
+                  <path d="M9 11.5h6M9 14.5h4" />
+                  <path d="m9.5 17.8 1.3 1.2 2.7-2.6" />
+                </svg>
+              </span>
+              <h3>Contrato em linguagem clara</h3>
+              <p>
+                Carências, coberturas e reajustes explicados sem letras miúdas.
+                Na dúvida, é só perguntar.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section
+        class="secao secao--alternada"
+        aria-labelledby="titulo-como-funciona"
+      >
+        <div class="container">
+          <h2 id="titulo-como-funciona">Como funciona o atendimento</h2>
+          <ol class="etapas">
+            <li>
+              <h3>Você entra em contato</h3>
+              <p>
+                Pelo aplicativo, pelo telefone ou pelo formulário de
+                atendimento.
+              </p>
+            </li>
+            <li>
+              <h3>A sua equipe responde</h3>
+              <p>
+                Em até 2 horas úteis, alguém que conhece o seu histórico
+                retorna.
+              </p>
+            </li>
+            <li>
+              <h3>O cuidado continua</h3>
+              <p>
+                Consultas, exames e retornos ficam organizados em um só lugar.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-canais">
+        <div class="container">
+          <h2 id="titulo-canais">Fale com a gente</h2>
+          <div class="canais">
+            <div class="canal">
+              <h3>Central de atendimento</h3>
+              <p>
+                <a href="tel:08007772026">0800 777 2026</a><br />
+                24 horas, todos os dias
+              </p>
+            </div>
+            <div class="canal">
+              <h3>Ouvidoria</h3>
+              <p>
+                <a href="tel:08007772027">0800 777 2027</a><br />
+                Segunda a sexta, das 8h às 18h
+              </p>
+            </div>
+            <div class="canal">
+              <h3>Atendimento por escrito</h3>
+              <p>
+                <a href="contato.html">Formulário de atendimento</a><br />
+                Resposta em até 2 dias úteis
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container rodape__grade">
+        <div>
+          <p class="rodape__marca">Pitanga Saúde</p>
+          <p>
+            Operadora fictícia criada para fins de estudo no programa Vem Ser
+            DBC. Registro ANS ilustrativo nº 000000.
+          </p>
+        </div>
+        <div>
+          <p class="rodape__titulo">Canais</p>
+          <p>
+            Emergência e atendimento 24h:
+            <a href="tel:08007772026">0800 777 2026</a><br />
+            Ouvidoria: <a href="tel:08007772027">0800 777 2027</a>
+          </p>
+        </div>
+      </div>
+      <p class="container rodape__copyright">
+        &copy; <span id="ano-atual">2026</span> Pitanga Saúde. Todos os direitos
+        reservados.
+      </p>
+    </footer>
+  </body>
+</html>
