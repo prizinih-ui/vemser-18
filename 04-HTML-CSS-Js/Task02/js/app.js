@@ -84,7 +84,9 @@ const tituloVitrineEl = document.getElementById("vitrine-titulo");
 
 botoesFiltro.forEach((botao) => {
   botao.addEventListener("click", () => {
-    botoesFiltro.forEach((outro) => outro.setAttribute("aria-pressed", "false"));
+    botoesFiltro.forEach((outro) =>
+      outro.setAttribute("aria-pressed", "false"),
+    );
     botao.setAttribute("aria-pressed", "true");
 
     filtroAtual = botao.dataset.filtro;
@@ -117,7 +119,10 @@ btnContraste.addEventListener("click", () => {
 btnMenu.addEventListener("click", () => {
   const aberto = menuLista.classList.toggle("aberto");
   btnMenu.setAttribute("aria-expanded", String(aberto));
-  btnMenu.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu de navegação");
+  btnMenu.setAttribute(
+    "aria-label",
+    aberto ? "Fechar menu" : "Abrir menu de navegação",
+  );
 });
 
 // 6. RODAPÉ
@@ -142,13 +147,41 @@ function preencherSelectBruxos() {
 }
 
 const regras = [
-  { seletor: "#nome", erroId: "erro-nome", mensagem: "Informe seu nome completo, com pelo menos 3 letras." },
-  { seletor: "#email", erroId: "erro-email", mensagem: "Informe um e-mail válido, como hermione@hogwarts.com." },
-  { seletor: "#telefone", erroId: "erro-telefone", mensagem: "Informe só números, com DDD (10 ou 11 dígitos)." },
-  { seletor: 'input[name="casa"]', erroId: "erro-casa", mensagem: "Escolha a sua casa." },
-  { seletor: "#bruxo-favorito", erroId: "erro-bruxo", mensagem: "Escolha o seu bruxo favorito." },
-  { seletor: "#mensagem", erroId: "erro-mensagem", mensagem: "Escreva uma mensagem com pelo menos 15 caracteres." },
-  { seletor: "#termo", erroId: "erro-termo", mensagem: "Você precisa jurar solenemente para enviar a coruja." },
+  {
+    seletor: "#nome",
+    erroId: "erro-nome",
+    mensagem: "Informe seu nome completo, com pelo menos 3 letras.",
+  },
+  {
+    seletor: "#email",
+    erroId: "erro-email",
+    mensagem: "Informe um e-mail válido, como hermione@hogwarts.com.",
+  },
+  {
+    seletor: "#telefone",
+    erroId: "erro-telefone",
+    mensagem: "Informe só números, com DDD (10 ou 11 dígitos).",
+  },
+  {
+    seletor: 'input[name="casa"]',
+    erroId: "erro-casa",
+    mensagem: "Escolha a sua casa.",
+  },
+  {
+    seletor: "#bruxo-favorito",
+    erroId: "erro-bruxo",
+    mensagem: "Escolha o seu bruxo favorito.",
+  },
+  {
+    seletor: "#mensagem",
+    erroId: "erro-mensagem",
+    mensagem: "Escreva uma mensagem com pelo menos 15 caracteres.",
+  },
+  {
+    seletor: "#termo",
+    erroId: "erro-termo",
+    mensagem: "Você precisa jurar solenemente para enviar a coruja.",
+  },
 ];
 
 function validarFormulario() {

@@ -48,7 +48,7 @@
 
           <ul class="nav-list" id="menu-lista">
             <li><a href="#vitrine">Personagens</a></li>
-                        <li><a href="#envie-coruja">Envie uma coruja</a></li>
+            <li><a href="#envie-coruja">Envie uma coruja</a></li>
             <li>
               <a
                 aria-label="Abrir WhatsApp para falar com a equipe do Grimório de Hogwarts (abre em nova aba)"
@@ -80,10 +80,10 @@
       <section class="hero" aria-labelledby="hero-titulo">
         <div class="container hero-grid">
           <div class="hero-texto">
-                        <h1 id="hero-titulo">Descubra os bruxos de Hogwarts</h1>
+            <h1 id="hero-titulo">Descubra os bruxos de Hogwarts</h1>
             <p>
-              Abra o Grimório, conheça os personagens de cada casa e
-              descubra onde o Chapéu Seletor colocaria você.
+              Abra o Grimório, conheça os personagens de cada casa e descubra
+              onde o Chapéu Seletor colocaria você.
             </p>
             <a href="#vitrine" class="btn-primary">Ver personagens</a>
           </div>
@@ -91,10 +91,10 @@
           <div class="hero-imagem">
             <!-- Dimensões explícitas evitam Layout Shift (CLS) -->
             <img
-              src="img/castelo.jpg"
+              src="img/castelo.jpeg"
               alt=""
-              width="512"
-              height="286"
+              width="1920"
+              height="1080"
               fetchpriority="high"
               decoding="async"
             />
@@ -108,12 +108,12 @@
         class="vitrine container"
         aria-labelledby="vitrine-titulo"
       >
-                <div class="vitrine-header">
+        <div class="vitrine-header">
           <div>
             <h2 id="vitrine-titulo">Escolha sua casa</h2>
             <p>
-              Filtre os bruxos por casa ou convoque novos personagens direto
-              do Grimório.
+              Filtre os bruxos por casa ou convoque novos personagens direto do
+              Grimório.
             </p>
           </div>
 
@@ -130,7 +130,7 @@
             >
               <button
                 type="button"
-                class="btn-filtro ativo"
+                class="btn-filtro"
                 data-filtro="todos"
                 aria-pressed="true"
               >
@@ -180,12 +180,12 @@
         <div id="status-vitrine" class="sr-only" aria-live="polite"></div>
 
         <!-- Grid de Cards -->
-                <div class="cards-grid" id="lista-personagens">
+        <div class="cards-grid" id="lista-personagens">
           <!-- Cards iniciais renderizados via HTML/JS -->
         </div>
       </section>
 
-           <!-- Formulário: Envie uma coruja -->
+      <!-- Formulário: Envie uma coruja -->
       <section
         id="envie-coruja"
         class="secao-form"
@@ -195,8 +195,8 @@
           <div class="form-wrapper">
             <h2 id="form-titulo">Envie uma coruja</h2>
             <p>
-              Conte para nós qual é a sua casa e o seu bruxo favorito.
-              Campos marcados com * são obrigatórios.
+              Conte para nós qual é a sua casa e o seu bruxo favorito. Campos
+              marcados com * são obrigatórios.
             </p>
 
             <form id="form-coruja" novalidate>
@@ -204,7 +204,9 @@
                 <legend>Seus dados</legend>
 
                 <div class="campo">
-                  <label for="nome">Nome completo <span aria-hidden="true">*</span></label>
+                  <label for="nome"
+                    >Nome completo <span aria-hidden="true">*</span></label
+                  >
                   <input
                     type="text"
                     id="nome"
@@ -218,7 +220,9 @@
                 </div>
 
                 <div class="campo">
-                  <label for="email">E-mail <span aria-hidden="true">*</span></label>
+                  <label for="email"
+                    >E-mail <span aria-hidden="true">*</span></label
+                  >
                   <input
                     type="email"
                     id="email"
@@ -227,12 +231,16 @@
                     autocomplete="email"
                     aria-describedby="dica-email erro-email"
                   />
-                  <span class="dica" id="dica-email">Exemplo: hermione@hogwarts.com</span>
+                  <span class="dica" id="dica-email"
+                    >Exemplo: hermione@hogwarts.com</span
+                  >
                   <span class="mensagem-erro" id="erro-email"></span>
                 </div>
 
                 <div class="campo">
-                  <label for="telefone">WhatsApp <span aria-hidden="true">*</span></label>
+                  <label for="telefone"
+                    >WhatsApp <span aria-hidden="true">*</span></label
+                  >
                   <input
                     type="tel"
                     id="telefone"
@@ -242,7 +250,9 @@
                     pattern="[0-9]{10,11}"
                     aria-describedby="dica-telefone erro-telefone"
                   />
-                  <span class="dica" id="dica-telefone">Só números, com DDD. Exemplo: 51999998888</span>
+                  <span class="dica" id="dica-telefone"
+                    >Só números, com DDD. Exemplo: 51999998888</span
+                  >
                   <span class="mensagem-erro" id="erro-telefone"></span>
                 </div>
               </fieldset>
@@ -250,25 +260,54 @@
               <fieldset>
                 <legend>Sua casa <span aria-hidden="true">*</span></legend>
                 <div class="radio-grupo">
-                  <label><input type="radio" name="casa" value="Gryffindor" required /> Grifinória</label>
-                  <label><input type="radio" name="casa" value="Slytherin" /> Sonserina</label>
-                  <label><input type="radio" name="casa" value="Ravenclaw" /> Corvinal</label>
-                  <label><input type="radio" name="casa" value="Hufflepuff" /> Lufa-Lufa</label>
-                  <label><input type="radio" name="casa" value="nao-sei" /> Ainda não fui selecionado</label>
+                  <label
+                    ><input
+                      type="radio"
+                      name="casa"
+                      value="Gryffindor"
+                      required
+                    />
+                    Grifinória</label
+                  >
+                  <label
+                    ><input type="radio" name="casa" value="Slytherin" />
+                    Sonserina</label
+                  >
+                  <label
+                    ><input type="radio" name="casa" value="Ravenclaw" />
+                    Corvinal</label
+                  >
+                  <label
+                    ><input type="radio" name="casa" value="Hufflepuff" />
+                    Lufa-Lufa</label
+                  >
+                  <label
+                    ><input type="radio" name="casa" value="nao-sei" /> Ainda
+                    não fui selecionado</label
+                  >
                 </div>
                 <span class="mensagem-erro" id="erro-casa"></span>
               </fieldset>
 
               <div class="campo">
-                <label for="bruxo-favorito">Bruxo favorito <span aria-hidden="true">*</span></label>
-                <select id="bruxo-favorito" name="bruxo" required aria-describedby="erro-bruxo">
+                <label for="bruxo-favorito"
+                  >Bruxo favorito <span aria-hidden="true">*</span></label
+                >
+                <select
+                  id="bruxo-favorito"
+                  name="bruxo"
+                  required
+                  aria-describedby="erro-bruxo"
+                >
                   <option value="">Selecione um bruxo...</option>
                 </select>
                 <span class="mensagem-erro" id="erro-bruxo"></span>
               </div>
 
               <div class="campo">
-                <label for="mensagem">Sua mensagem <span aria-hidden="true">*</span></label>
+                <label for="mensagem"
+                  >Sua mensagem <span aria-hidden="true">*</span></label
+                >
                 <textarea
                   id="mensagem"
                   name="mensagem"
@@ -282,8 +321,15 @@
 
               <div class="campo">
                 <label>
-                  <input type="checkbox" id="termo" name="termo" required aria-describedby="erro-termo" />
-                  Juro solenemente que só vou usar o Grimório para o bem. <span aria-hidden="true">*</span>
+                  <input
+                    type="checkbox"
+                    id="termo"
+                    name="termo"
+                    required
+                    aria-describedby="erro-termo"
+                  />
+                  Juro solenemente que só vou usar o Grimório para o bem.
+                  <span aria-hidden="true">*</span>
                 </label>
                 <span class="mensagem-erro" id="erro-termo"></span>
               </div>
@@ -291,13 +337,19 @@
               <button type="submit" class="btn-primary">Enviar coruja</button>
             </form>
 
-            <div id="feedback-formulario" class="feedback-box" role="status" tabindex="-1" hidden></div>
+            <div
+              id="feedback-formulario"
+              class="feedback-box"
+              role="status"
+              tabindex="-1"
+              hidden
+            ></div>
           </div>
         </div>
       </section>
     </main>
 
-        <footer class="footer">
+    <footer class="footer">
       <div class="container">
         <p>
           Grimório de Hogwarts &copy; <span id="ano-atual"></span> — Projeto
@@ -305,7 +357,12 @@
         </p>
         <p>
           Dados dos personagens fornecidos pela
-          <a href="https://hp-api.onrender.com/" target="_blank" rel="noopener noreferrer">HP-API (abre em nova aba)</a>
+          <a
+            href="https://hp-api.onrender.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >HP-API (abre em nova aba)</a
+          >
         </p>
       </div>
     </footer>

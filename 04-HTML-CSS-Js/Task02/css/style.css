@@ -216,7 +216,7 @@ img {
 
 .hero-imagem img {
   width: 100%;
-  height: clamp(220px, 40vw, 380px);
+  height: clamp(220px, 45vw, 480px);
   object-fit: cover;
   object-position: center 35%;
   -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
@@ -474,7 +474,7 @@ input[type="checkbox"] {
 }
 
 [data-casa="Gryffindor"] {
-  --cor-casa: #d9b44a;
+  --cor-casa: #ff6b5b;
   --cor-casa-fundo: #7a1c24;
 }
 
@@ -484,7 +484,7 @@ input[type="checkbox"] {
 }
 
 [data-casa="Ravenclaw"] {
-  --cor-casa: #d4945a;
+  --cor-casa: #5c9dff;
   --cor-casa-fundo: #1f407a;
 }
 
@@ -524,10 +524,6 @@ body.alto-contraste [data-casa] {
   --cor-erro: #ff8a80;
   --cor-casa: #f5d76e;
   --cor-casa-fundo: #000000;
-}
-
-body.alto-contraste .hero-imagem {
-  display: none;
 }
 
 /* 13. CELULAR */
@@ -572,7 +568,42 @@ body.alto-contraste .hero-imagem {
   }
 }
 
-/* 14. MOVIMENTO REDUZIDO */
+/* 14. CURSOR DE VARINHA */
+body {
+  cursor:
+    url("../img/cursor-varinha.svg") 4 4,
+    auto;
+}
+
+a,
+button,
+label,
+select {
+  cursor:
+    url("../img/cursor-varinha.svg") 4 4,
+    pointer;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+  cursor: text;
+}
+
+body.alto-contraste,
+body.alto-contraste * {
+  cursor: auto;
+}
+
+body.alto-contraste a,
+body.alto-contraste button,
+body.alto-contraste label,
+body.alto-contraste select {
+  cursor: pointer;
+}
+
+/* 15. MOVIMENTO REDUZIDO */
 html {
   scroll-behavior: smooth;
 }
