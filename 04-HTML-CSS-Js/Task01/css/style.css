@@ -18,6 +18,8 @@
   --cor-foco: #b5381f;
   --cor-sobre-primaria: #ffffff;
   --cor-rodape: #1e2b2a;
+  --sombra:
+    0 1px 2px rgba(30, 43, 42, 0.06), 0 10px 24px -12px rgba(30, 43, 42, 0.22);
 
   --fonte-titulo: "Fraunces", Georgia, serif;
   --fonte-texto: "Atkinson Hyperlegible", Arial, sans-serif;
@@ -94,6 +96,10 @@ a {
 
 a:hover {
   text-decoration-thickness: 2px;
+}
+
+a[href^="tel:"] {
+  white-space: nowrap;
 }
 
 img {
@@ -383,7 +389,7 @@ img {
 
 .diferenciais {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
   gap: 2rem;
   margin: 1.5rem 0 0;
   padding: 0;
@@ -402,7 +408,7 @@ img {
 
 .etapas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
   gap: 2rem;
   margin: 1.5rem 0 0;
   padding: 0;
@@ -431,7 +437,7 @@ img {
 
 .canais {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
   gap: 1.5rem;
   margin-top: 1.5rem;
 }
@@ -455,7 +461,7 @@ img {
 /* 9. PLANOS */
 .planos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
   gap: 1.5rem;
   margin-top: 1.5rem;
 }
@@ -551,7 +557,7 @@ img {
 
 .glossario {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
   gap: 1.5rem 2rem;
   margin: 1.5rem 0 2rem;
 }
@@ -587,6 +593,7 @@ img {
 }
 
 fieldset {
+  min-inline-size: 0;
   margin: 0 0 1.5rem;
   padding: 1rem 1.25rem 0.25rem;
   border: 1px solid var(--cor-linha);
@@ -709,7 +716,7 @@ input[type="checkbox"] {
 
 .rodape__grade {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
   gap: 2rem;
 }
 
@@ -729,7 +736,34 @@ input[type="checkbox"] {
   font-size: 0.95rem;
 }
 
-/* 12. ALTO CONTRASTE */
+/* 12. DETALHES VISUAIS */
+.diferencial__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: 0.75rem;
+  border-radius: 50%;
+  background-color: var(--cor-primaria-clara);
+  color: var(--cor-primaria);
+}
+
+.plano,
+.canal,
+.formulario-caixa {
+  box-shadow: var(--sombra);
+}
+
+.contato__imagem {
+  width: 100%;
+  margin-bottom: 1.5rem;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 2px 32px 2px 32px;
+}
+
+/* 13. ALTO CONTRASTE */
 body.alto-contraste {
   --cor-fundo: #000000;
   --cor-superficie: #000000;
@@ -745,6 +779,7 @@ body.alto-contraste {
   --cor-foco: #f5d76e;
   --cor-sobre-primaria: #000000;
   --cor-rodape: #000000;
+  --sombra: none;
 }
 
 body.alto-contraste .logo {
@@ -753,15 +788,19 @@ body.alto-contraste .logo {
   background-color: #ffffff;
 }
 
+body.alto-contraste .diferencial__icone {
+  border: 2px solid #ffffff;
+}
+
 body.alto-contraste .rodape {
   border-top: 1px solid #ffffff;
 }
 
-/* 13. TELAS PEQUENAS */
+/* 14. TELAS PEQUENAS */
 @media (max-width: 52rem) {
   .hero__grade,
   .contato__grade {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero {
@@ -773,7 +812,7 @@ body.alto-contraste .rodape {
   }
 }
 
-/* 14. MOVIMENTO REDUZIDO */
+/* 15. MOVIMENTO REDUZIDO */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -784,5 +823,63 @@ body.alto-contraste .rodape {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* 17. CARTÕES COM DESTAQUE AO PASSAR O MOUSE */
+.diferenciais li,
+.etapas li,
+.glossario > div {
+  padding: 1.5rem;
+  border: 1px solid var(--cor-linha);
+  border-top: 4px solid var(--cor-primaria);
+  border-radius: var(--raio);
+  background-color: var(--cor-superficie);
+  box-shadow: var(--sombra);
+}
+
+.etapas li {
+  background-color: var(--cor-fundo);
+  border-top-color: var(--cor-destaque);
+}
+
+.diferenciais li,
+.etapas li,
+.glossario > div,
+.plano,
+.canal {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.diferenciais li:hover,
+.etapas li:hover,
+.glossario > div:hover,
+.plano:hover,
+.canal:hover {
+  transform: translateY(-4px);
+  border-color: var(--cor-primaria);
+  box-shadow:
+    0 2px 4px rgba(30, 43, 42, 0.08),
+    0 18px 32px -14px rgba(30, 43, 42, 0.35);
+}
+
+body.alto-contraste .diferenciais li:hover,
+body.alto-contraste .etapas li:hover,
+body.alto-contraste .glossario > div:hover,
+body.alto-contraste .plano:hover,
+body.alto-contraste .canal:hover {
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diferenciais li:hover,
+  .etapas li:hover,
+  .glossario > div:hover,
+  .plano:hover,
+  .canal:hover {
+    transform: none;
   }
 }

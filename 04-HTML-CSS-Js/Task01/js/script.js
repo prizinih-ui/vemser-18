@@ -21,12 +21,29 @@ function salvarPreferencia(chave, valor) {
   }
 }
 
-// 2. TAMANHO DO TEXTO (A+ e A-)
+// 2. AVISOS PARA LEITORES DE TELA
+// Região invisível que anuncia as mudanças feitas pela barra de acessibilidade.
+const avisoAcessibilidade = document.createElement("p");
+avisoAcessibilidade.className = "sr-only";
+avisoAcessibilidade.setAttribute("aria-live", "polite");
+document.body.append(avisoAcessibilidade);
+
+function anunciar(mensagem) {
+  avisoAcessibilidade.textContent = mensagem;
+}
+
+// 3. TAMANHO DO TEXTO (A+ e A-)
 const TAMANHO_MINIMO = 90;
 const TAMANHO_MAXIMO = 150;
 const PASSO = 10;
 
 let tamanhoTexto = Number(lerPreferencia("pitanga-tamanho", 100));
+
+if (Number.isNaN(tamanhoTexto)) {
+  tamanhoTexto = 100;
+}
+
+tamanhoTexto = Math.min(Math.max(tamanhoTexto, TAMANHO_MINIMO), TAMANHO_MAXIMO);
 
 function aplicarTamanhoTexto() {
   document.documentElement.style.fontSize = `${tamanhoTexto}%`;
@@ -36,16 +53,18 @@ function aplicarTamanhoTexto() {
 document.getElementById("btn-aumentar-fonte")?.addEventListener("click", () => {
   tamanhoTexto = Math.min(tamanhoTexto + PASSO, TAMANHO_MAXIMO);
   aplicarTamanhoTexto();
+  anunciar(`Tamanho do texto: ${tamanhoTexto}%`);
 });
 
 document.getElementById("btn-diminuir-fonte")?.addEventListener("click", () => {
   tamanhoTexto = Math.max(tamanhoTexto - PASSO, TAMANHO_MINIMO);
   aplicarTamanhoTexto();
+  anunciar(`Tamanho do texto: ${tamanhoTexto}%`);
 });
 
 aplicarTamanhoTexto();
 
-// 3. ALTO CONTRASTE
+// 4. ALTO CONTRASTE
 const btnContraste = document.getElementById("btn-alto-contraste");
 
 function aplicarContraste(ativo) {
@@ -57,11 +76,12 @@ function aplicarContraste(ativo) {
 btnContraste?.addEventListener("click", () => {
   const ativo = btnContraste.getAttribute("aria-pressed") !== "true";
   aplicarContraste(ativo);
+  anunciar(ativo ? "Alto contraste ativado" : "Alto contraste desativado");
 });
 
 aplicarContraste(lerPreferencia("pitanga-contraste", "nao") === "sim");
 
-// 4. FILTRO DA IMAGEM DO BANNER (só existe na página inicial)
+// 5. FILTRO DA IMAGEM DO BANNER (só existe na página inicial)
 const btnFiltro = document.getElementById("btn-filtro-imagem");
 const imagemBanner = document.getElementById("imagem-banner");
 
@@ -74,14 +94,14 @@ btnFiltro?.addEventListener("click", () => {
   }
 });
 
-// 5. ANO DO RODAPÉ
+// 6. ANO DO RODAPÉ
 const anoAtual = document.getElementById("ano-atual");
 
 if (anoAtual) {
   anoAtual.textContent = new Date().getFullYear();
 }
 
-// 6. FORMULÁRIO DE CONTATO (só existe na página de contato)
+// 7. FORMULÁRIO DE CONTATO (só existe na página de contato)
 const formContato = document.getElementById("form-contato");
 const retornoFormulario = document.getElementById("retorno-formulario");
 
