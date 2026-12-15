@@ -48,7 +48,7 @@
 
           <ul class="nav-list" id="menu-lista">
             <li><a href="#vitrine">Personagens</a></li>
-            <li><a href="#cadastro-adocao">Envie uma coruja</a></li>
+                        <li><a href="#envie-coruja">Envie uma coruja</a></li>
             <li>
               <a
                 aria-label="Abrir WhatsApp para falar com a equipe do Grimório de Hogwarts (abre em nova aba)"
@@ -185,284 +185,113 @@
         </div>
       </section>
 
-      <!-- Formulário Avançado de Adoção -->
+           <!-- Formulário: Envie uma coruja -->
       <section
-        id="cadastro-adocao"
+        id="envie-coruja"
         class="secao-form"
         aria-labelledby="form-titulo"
       >
         <div class="container">
           <div class="form-wrapper">
-            <h2 id="form-titulo">Solicitação de Adoção</h2>
+            <h2 id="form-titulo">Envie uma coruja</h2>
             <p>
-              Preencha seus dados. Ao digitar o CEP, buscaremos seu endereço
-              automaticamente.
+              Conte para nós qual é a sua casa e o seu bruxo favorito.
+              Campos marcados com * são obrigatórios.
             </p>
 
-            <form id="form-adocao" novalidate>
-              <!-- Grupo 1: Dados Pessoais -->
+            <form id="form-coruja" novalidate>
               <fieldset>
-                <legend>1. Seus Dados Pessoais</legend>
-
-                <div class="form-grid">
-                  <div class="campo">
-                    <label for="nome"
-                      >Nome completo <span aria-hidden="true">*</span></label
-                    >
-                    <input
-                      type="text"
-                      id="nome"
-                      name="nome"
-                      required
-                      minlength="3"
-                      autocomplete="name"
-                      aria-describedby="erro-nome"
-                    />
-                    <span
-                      class="mensagem-erro"
-                      id="erro-nome"
-                      role="alert"
-                    ></span>
-                  </div>
-
-                  <div class="campo">
-                    <label for="email"
-                      >E-mail <span aria-hidden="true">*</span></label
-                    >
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      required
-                      autocomplete="email"
-                      placeholder="voce@exemplo.com"
-                      aria-describedby="erro-email"
-                    />
-                    <span
-                      class="mensagem-erro"
-                      id="erro-email"
-                      role="alert"
-                    ></span>
-                  </div>
-
-                  <div class="campo">
-                    <label for="telefone"
-                      >WhatsApp / Telefone
-                      <span aria-hidden="true">*</span></label
-                    >
-                    <input
-                      type="tel"
-                      id="telefone"
-                      name="telefone"
-                      required
-                      placeholder="(51) 99999-9999"
-                      maxlength="15"
-                      autocomplete="tel"
-                      aria-describedby="erro-telefone"
-                    />
-                    <span
-                      class="mensagem-erro"
-                      id="erro-telefone"
-                      role="alert"
-                    ></span>
-                  </div>
-
-                  <div class="campo">
-                    <label for="pet-escolhido"
-                      >Qual pet deseja adotar?
-                      <span aria-hidden="true">*</span></label
-                    >
-                    <select
-                      id="pet-escolhido"
-                      name="pet"
-                      required
-                      aria-describedby="erro-pet"
-                    >
-                      <option value="">Selecione um amigo...</option>
-                    </select>
-                    <span
-                      class="mensagem-erro"
-                      id="erro-pet"
-                      role="alert"
-                    ></span>
-                  </div>
-                </div>
-              </fieldset>
-
-              <!-- Grupo 2: Endereço com Consumo de API (ViaCEP) -->
-              <fieldset>
-                <legend>2. Endereço Residencial (Busca Automática)</legend>
-
-                <div class="form-grid">
-                  <div class="campo">
-                    <label for="cep"
-                      >CEP <span aria-hidden="true">*</span></label
-                    >
-                    <div class="cep-wrapper">
-                      <input
-                        type="text"
-                        id="cep"
-                        name="cep"
-                        required
-                        placeholder="00000-000"
-                        maxlength="9"
-                        inputmode="numeric"
-                        aria-describedby="erro-cep status-cep"
-                      />
-                      <span
-                        id="status-cep"
-                        class="loader-texto"
-                        aria-live="polite"
-                      ></span>
-                    </div>
-                    <span
-                      class="mensagem-erro"
-                      id="erro-cep"
-                      role="alert"
-                    ></span>
-                  </div>
-
-                  <div class="campo">
-                    <label for="logradouro"
-                      >Rua / Avenida <span aria-hidden="true">*</span></label
-                    >
-                    <input
-                      type="text"
-                      id="logradouro"
-                      name="logradouro"
-                      required
-                      aria-describedby="erro-logradouro"
-                    />
-                    <span
-                      class="mensagem-erro"
-                      id="erro-logradouro"
-                      role="alert"
-                    ></span>
-                  </div>
-
-                  <div class="campo">
-                    <label for="bairro"
-                      >Bairro <span aria-hidden="true">*</span></label
-                    >
-                    <input
-                      type="text"
-                      id="bairro"
-                      name="bairro"
-                      required
-                      aria-describedby="erro-bairro"
-                    />
-                    <span
-                      class="mensagem-erro"
-                      id="erro-bairro"
-                      role="alert"
-                    ></span>
-                  </div>
-
-                  <div class="campo">
-                    <label for="cidade"
-                      >Cidade / UF <span aria-hidden="true">*</span></label
-                    >
-                    <input
-                      type="text"
-                      id="cidade"
-                      name="cidade"
-                      required
-                      readonly
-                      aria-describedby="erro-cidade"
-                    />
-                    <span
-                      class="mensagem-erro"
-                      id="erro-cidade"
-                      role="alert"
-                    ></span>
-                  </div>
-                </div>
-              </fieldset>
-
-              <!-- Grupo 3: Perfil do Lar -->
-              <fieldset>
-                <legend>3. Sobre o Lar e Compromisso</legend>
+                <legend>Seus dados</legend>
 
                 <div class="campo">
-                  <span class="label-grupo"
-                    >Tipo de moradia: <span aria-hidden="true">*</span></span
-                  >
-                  <div class="radio-grupo">
-                    <label
-                      ><input
-                        type="radio"
-                        name="moradia"
-                        value="casa"
-                        required
-                      />
-                      Casa com pátio</label
-                    >
-                    <label
-                      ><input type="radio" name="moradia" value="apartamento" />
-                      Apartamento telado</label
-                    >
-                  </div>
-                  <span
-                    class="mensagem-erro"
-                    id="erro-moradia"
-                    role="alert"
-                  ></span>
-                </div>
-
-                <div class="campo">
-                  <label for="motivacao"
-                    >Por que você deseja adotar este pet?
-                    <span aria-hidden="true">*</span></label
-                  >
-                  <textarea
-                    id="motivacao"
-                    name="motivacao"
-                    rows="3"
+                  <label for="nome">Nome completo <span aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="nome"
+                    name="nome"
                     required
-                    minlength="15"
-                    placeholder="Conte um pouco sobre sua rotina..."
-                    aria-describedby="erro-motivacao"
-                  ></textarea>
-                  <span
-                    class="mensagem-erro"
-                    id="erro-motivacao"
-                    role="alert"
-                  ></span>
+                    minlength="3"
+                    autocomplete="name"
+                    aria-describedby="erro-nome"
+                  />
+                  <span class="mensagem-erro" id="erro-nome"></span>
                 </div>
 
-                <div class="campo checkbox-campo">
-                  <label>
-                    <input
-                      type="checkbox"
-                      id="termo"
-                      name="termo"
-                      required
-                      aria-describedby="erro-termo"
-                    />
-                    Declaro que tenho ciência da posse responsável e
-                    comprometo-me com os cuidados veterinários. *
-                  </label>
-                  <span
-                    class="mensagem-erro"
-                    id="erro-termo"
-                    role="alert"
-                  ></span>
+                <div class="campo">
+                  <label for="email">E-mail <span aria-hidden="true">*</span></label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    autocomplete="email"
+                    aria-describedby="dica-email erro-email"
+                  />
+                  <span class="dica" id="dica-email">Exemplo: hermione@hogwarts.com</span>
+                  <span class="mensagem-erro" id="erro-email"></span>
+                </div>
+
+                <div class="campo">
+                  <label for="telefone">WhatsApp <span aria-hidden="true">*</span></label>
+                  <input
+                    type="tel"
+                    id="telefone"
+                    name="telefone"
+                    required
+                    autocomplete="tel"
+                    pattern="[0-9]{10,11}"
+                    aria-describedby="dica-telefone erro-telefone"
+                  />
+                  <span class="dica" id="dica-telefone">Só números, com DDD. Exemplo: 51999998888</span>
+                  <span class="mensagem-erro" id="erro-telefone"></span>
                 </div>
               </fieldset>
 
-              <button type="submit" class="btn-primary btn-submit">
-                Enviar Solicitação de Adoção
-              </button>
+              <fieldset>
+                <legend>Sua casa <span aria-hidden="true">*</span></legend>
+                <div class="radio-grupo">
+                  <label><input type="radio" name="casa" value="Gryffindor" required /> Grifinória</label>
+                  <label><input type="radio" name="casa" value="Slytherin" /> Sonserina</label>
+                  <label><input type="radio" name="casa" value="Ravenclaw" /> Corvinal</label>
+                  <label><input type="radio" name="casa" value="Hufflepuff" /> Lufa-Lufa</label>
+                  <label><input type="radio" name="casa" value="nao-sei" /> Ainda não fui selecionado</label>
+                </div>
+                <span class="mensagem-erro" id="erro-casa"></span>
+              </fieldset>
+
+              <div class="campo">
+                <label for="bruxo-favorito">Bruxo favorito <span aria-hidden="true">*</span></label>
+                <select id="bruxo-favorito" name="bruxo" required aria-describedby="erro-bruxo">
+                  <option value="">Selecione um bruxo...</option>
+                </select>
+                <span class="mensagem-erro" id="erro-bruxo"></span>
+              </div>
+
+              <div class="campo">
+                <label for="mensagem">Sua mensagem <span aria-hidden="true">*</span></label>
+                <textarea
+                  id="mensagem"
+                  name="mensagem"
+                  rows="4"
+                  required
+                  minlength="15"
+                  aria-describedby="erro-mensagem"
+                ></textarea>
+                <span class="mensagem-erro" id="erro-mensagem"></span>
+              </div>
+
+              <div class="campo">
+                <label>
+                  <input type="checkbox" id="termo" name="termo" required aria-describedby="erro-termo" />
+                  Juro solenemente que só vou usar o Grimório para o bem. <span aria-hidden="true">*</span>
+                </label>
+                <span class="mensagem-erro" id="erro-termo"></span>
+              </div>
+
+              <button type="submit" class="btn-primary">Enviar coruja</button>
             </form>
 
-            <!-- Feedback final de envio -->
-            <div
-              id="feedback-formulario"
-              class="feedback-box"
-              role="status"
-              aria-live="polite"
-              hidden
-            ></div>
+            <div id="feedback-formulario" class="feedback-box" role="status" tabindex="-1" hidden></div>
           </div>
         </div>
       </section>
