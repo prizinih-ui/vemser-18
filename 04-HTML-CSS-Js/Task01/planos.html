@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Conheça os planos Individual, Familiar e Empresarial da Pitanga Saúde e os prazos de carência de cada um."
+    />
+    <title>Planos e coberturas | Pitanga Saúde</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <a href="#conteudo-principal" class="skip-link"
+      >Pular para o conteúdo principal</a
+    >
+
+    <header class="cabecalho">
+      <div class="barra-acessibilidade">
+        <div class="container barra-acessibilidade__conteudo">
+          <p class="barra-acessibilidade__titulo" id="titulo-acessibilidade">
+            Acessibilidade
+          </p>
+          <div
+            class="barra-acessibilidade__botoes"
+            role="group"
+            aria-labelledby="titulo-acessibilidade"
+          >
+            <button
+              type="button"
+              class="btn-util"
+              id="btn-diminuir-fonte"
+              aria-label="A-, diminuir o tamanho do texto"
+            >
+              A-
+            </button>
+            <button
+              type="button"
+              class="btn-util"
+              id="btn-aumentar-fonte"
+              aria-label="A+, aumentar o tamanho do texto"
+            >
+              A+
+            </button>
+            <button
+              type="button"
+              class="btn-util"
+              id="btn-alto-contraste"
+              aria-pressed="false"
+            >
+              Alto contraste
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container cabecalho__conteudo">
+        <a href="index.html" class="logo">
+          <img
+            src="img/logo.svg"
+            alt="Pitanga Saúde, página inicial"
+            width="196"
+            height="48"
+          />
+        </a>
+
+        <nav aria-label="Navegação principal">
+          <ul class="menu">
+            <li><a href="index.html">Início</a></li>
+            <li>
+              <a href="planos.html" aria-current="page">Planos e coberturas</a>
+            </li>
+            <li><a href="contato.html">Cotação e atendimento</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo-principal">
+      <section class="cabecalho-pagina" aria-labelledby="titulo-pagina">
+        <div class="container">
+          <p class="sobretitulo">Planos e coberturas</p>
+          <h1 id="titulo-pagina">Escolha o plano que cabe na sua rotina</h1>
+          <p>
+            Todos os planos incluem consultas, exames, internação, urgência e
+            emergência em todo o Brasil e telemedicina sem custo extra. O que
+            muda é quem está protegido e como o valor é calculado.
+          </p>
+        </div>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-modalidades">
+        <div class="container">
+          <h2 id="titulo-modalidades">Modalidades</h2>
+          <div class="planos">
+            <article class="plano">
+              <h3>Individual</h3>
+              <p class="plano__para">
+                Para você, com a sua equipe de referência.
+              </p>
+              <ul class="plano__itens">
+                <li>Ambulatorial e hospitalar com obstetrícia</li>
+                <li>Quarto coletivo, com opção de quarto privativo</li>
+                <li>Reembolso para consultas fora da rede</li>
+              </ul>
+              <p class="plano__preco">
+                A partir de <strong>R$ 289</strong> por mês
+              </p>
+            </article>
+
+            <article class="plano plano--destaque">
+              <p class="plano__selo">Mais contratado</p>
+              <h3>Familiar</h3>
+              <p class="plano__para">
+                Para você e até 6 dependentes, no mesmo contrato.
+              </p>
+              <ul class="plano__itens">
+                <li>Tudo o que o plano Individual oferece</li>
+                <li>Pediatria 24 horas por vídeo</li>
+                <li>Acompanhamento de gestação e puerpério</li>
+              </ul>
+              <p class="plano__preco">
+                A partir de <strong>R$ 249</strong> por pessoa
+              </p>
+            </article>
+
+            <article class="plano">
+              <h3>Empresarial</h3>
+              <p class="plano__para">
+                Para empresas a partir de 2 vidas, com CNPJ ativo.
+              </p>
+              <ul class="plano__itens">
+                <li>Carências reduzidas a partir de 30 vidas</li>
+                <li>Painel de gestão para o RH</li>
+                <li>Programas de saúde mental e ergonomia</li>
+              </ul>
+              <p class="plano__preco">Valor sob consulta</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="secao secao--alternada"
+        aria-labelledby="titulo-carencias"
+      >
+        <div class="container">
+          <h2 id="titulo-carencias">Prazos de carência</h2>
+          <p>
+            Carência é o tempo entre a contratação e o momento em que você pode
+            usar cada tipo de atendimento. Os prazos abaixo seguem os limites
+            máximos definidos pela Agência Nacional de Saúde Suplementar (ANS).
+          </p>
+
+          <div
+            class="tabela-rolagem"
+            tabindex="0"
+            role="region"
+            aria-labelledby="legenda-carencias"
+          >
+            <table class="tabela">
+              <caption id="legenda-carencias">
+                Carências por tipo de atendimento e modalidade
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Tipo de atendimento</th>
+                  <th scope="col">Individual e Familiar</th>
+                  <th scope="col">Empresarial</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Urgência e emergência</th>
+                  <td>24 horas</td>
+                  <td>24 horas</td>
+                </tr>
+                <tr>
+                  <th scope="row">Consultas e exames simples</th>
+                  <td>30 dias</td>
+                  <td>Sem carência</td>
+                </tr>
+                <tr>
+                  <th scope="row">Exames complexos e terapias</th>
+                  <td>180 dias</td>
+                  <td>90 dias</td>
+                </tr>
+                <tr>
+                  <th scope="row">Internações e cirurgias</th>
+                  <td>180 dias</td>
+                  <td>90 dias</td>
+                </tr>
+                <tr>
+                  <th scope="row">Parto a termo</th>
+                  <td>300 dias</td>
+                  <td>300 dias</td>
+                </tr>
+                <tr>
+                  <th scope="row">Doenças e lesões preexistentes</th>
+                  <td>24 meses</td>
+                  <td>24 meses</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="observacao">
+            No plano Empresarial com 30 vidas ou mais, não há carência para
+            nenhum atendimento.
+          </p>
+        </div>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-glossario">
+        <div class="container">
+          <h2 id="titulo-glossario">Entenda os termos do contrato</h2>
+          <dl class="glossario">
+            <div>
+              <dt>Carência</dt>
+              <dd>
+                Tempo de espera, contado da assinatura do contrato, para usar
+                cada tipo de atendimento.
+              </dd>
+            </div>
+            <div>
+              <dt>Coparticipação</dt>
+              <dd>
+                Valor que você paga em algumas consultas e exames, além da
+                mensalidade, em troca de uma mensalidade menor.
+              </dd>
+            </div>
+            <div>
+              <dt>Cobertura parcial temporária (CPT)</dt>
+              <dd>
+                Período de até 24 meses em que procedimentos complexos ligados a
+                uma doença já existente não são cobertos.
+              </dd>
+            </div>
+            <div>
+              <dt>Reembolso</dt>
+              <dd>
+                Devolução de parte do valor pago a um profissional fora da rede,
+                conforme a tabela do seu plano.
+              </dd>
+            </div>
+          </dl>
+          <a href="contato.html" class="btn btn--primario">Pedir uma cotação</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container rodape__grade">
+        <div>
+          <p class="rodape__marca">Pitanga Saúde</p>
+          <p>
+            Operadora fictícia criada para fins de estudo no programa Vem Ser
+            DBC. Registro ANS ilustrativo nº 000000.
+          </p>
+        </div>
+        <div>
+          <p class="rodape__titulo">Canais</p>
+          <p>
+            Emergência e atendimento 24h:
+            <a href="tel:08007772026">0800 777 2026</a><br />
+            Ouvidoria: <a href="tel:08007772027">0800 777 2027</a>
+          </p>
+        </div>
+      </div>
+      <p class="container rodape__copyright">
+        &copy; <span id="ano-atual">2026</span> Pitanga Saúde. Todos os direitos
+        reservados.
+      </p>
+    </footer>
+  </body>
+</html>
