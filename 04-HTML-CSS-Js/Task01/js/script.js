@@ -1,51 +1,167 @@
-// variáveis Js
-// var nome = 'Ana Banana';
-// let sobrenome = 'Souza';
-// const idade = 12;
-// const CIDADE = 'Porto Alegre';
-// ----------------------------------------------------
+"use strict";
 
-// 1. Aumentar e diminuir tamanho da fonte
-const btnAumentarFonte = document.getElementById("btn-aumentar-fonte");
-const btnDiminuirFonte = document.getElementById("btn-diminuir-fonte");
+// =============================================
+// PITANGA SAÚDE - script compartilhado pelas 3 páginas
+// =============================================
 
-let tamanhoFontePercentual = 100;
-const MIN_FONTE = 80;
-const MAX_FONTE = 140;
-const PASSO_FONTE = 10;
-
-function aplicarTamanhoFonte() {
-  document.documentElement.style.fontSize = `${tamanhoFontePercentual}%`;
+// 1. PREFERÊNCIAS SALVAS (valem para as 3 páginas)
+function lerPreferencia(chave, padrao) {
+  try {
+    return localStorage.getItem(chave) ?? padrao;
+  } catch {
+    return padrao;
+  }
 }
 
-btnAumentarFonte?.addEventListener("click", () => {
-  if (tamanhoFontePercentual < MAX_FONTE) {
-    tamanhoFontePercentual += PASSO_FONTE;
-    aplicarTamanhoFonte();
+function salvarPreferencia(chave, valor) {
+  try {
+    localStorage.setItem(chave, valor);
+  } catch {
+    // Se o navegador bloquear o armazenamento, o site continua funcionando.
+  }
+}
+
+// 2. TAMANHO DO TEXTO (A+ e A-)
+const TAMANHO_MINIMO = 90;
+const TAMANHO_MAXIMO = 150;
+const PASSO = 10;
+
+let tamanhoTexto = Number(lerPreferencia("pitanga-tamanho", 100));
+
+function aplicarTamanhoTexto() {
+  document.documentElement.style.fontSize = `${tamanhoTexto}%`;
+  salvarPreferencia("pitanga-tamanho", tamanhoTexto);
+}
+
+document.getElementById("btn-aumentar-fonte")?.addEventListener("click", () => {
+  tamanhoTexto = Math.min(tamanhoTexto + PASSO, TAMANHO_MAXIMO);
+  aplicarTamanhoTexto();
+});
+
+document.getElementById("btn-diminuir-fonte")?.addEventListener("click", () => {
+  tamanhoTexto = Math.max(tamanhoTexto - PASSO, TAMANHO_MINIMO);
+  aplicarTamanhoTexto();
+});
+
+aplicarTamanhoTexto();
+
+// 3. ALTO CONTRASTE
+const btnContraste = document.getElementById("btn-alto-contraste");
+
+function aplicarContraste(ativo) {
+  document.body.classList.toggle("alto-contraste", ativo);
+  btnContraste?.setAttribute("aria-pressed", String(ativo));
+  salvarPreferencia("pitanga-contraste", ativo ? "sim" : "nao");
+}
+
+btnContraste?.addEventListener("click", () => {
+  const ativo = btnContraste.getAttribute("aria-pressed") !== "true";
+  aplicarContraste(ativo);
+});
+
+aplicarContraste(lerPreferencia("pitanga-contraste", "nao") === "sim");
+
+// 4. FILTRO DA IMAGEM DO BANNER (só existe na página inicial)
+const btnFiltro = document.getElementById("btn-filtro-imagem");
+const imagemBanner = document.getElementById("imagem-banner");
+
+btnFiltro?.addEventListener("click", () => {
+  const ativo = btnFiltro.getAttribute("aria-pressed") !== "true";
+  btnFiltro.setAttribute("aria-pressed", String(ativo));
+
+  if (imagemBanner) {
+    imagemBanner.style.filter = ativo ? "grayscale(100%)" : "none";
   }
 });
 
-btnDiminuirFonte?.addEventListener("click", () => {
-  if (tamanhoFontePercentual > MIN_FONTE) {
-    tamanhoFontePercentual -= PASSO_FONTE;
-    aplicarTamanhoFonte();
-  }
-});
+// 5. ANO DO RODAPÉ
+const anoAtual = document.getElementById("ano-atual");
 
-// 2. Alterar filtro da img
-const btnFiltroImagem = document.getElementById("btn-filtro-imagem");
-const imagemCurso = document.getElementById("imagem-curso");
-const filtrosImagem = [
-  "none",
-  "grayScale(100%)",
-  "contrasts(1.25) saturate(1.2)",
+if (anoAtual) {
+  anoAtual.textContent = new Date().getFullYear();
+}
+
+// 6. FORMULÁRIO DE CONTATO (só existe na página de contato)
+const formContato = document.getElementById("form-contato");
+const retornoFormulario = document.getElementById("retorno-formulario");
+
+const regras = [
+  {
+    seletor: "#nome",
+    erroId: "erro-nome",
+    mensagem: "Informe o seu nome completo.",
+  },
+  {
+    seletor: "#email",
+    erroId: "erro-email",
+    mensagem: "Informe um e-mail válido, como nome@email.com.",
+  },
+  {
+    seletor: "#telefone",
+    erroId: "erro-telefone",
+    mensagem: "Informe o telefone com DDD, só números (10 ou 11 dígitos).",
+  },
+  {
+    seletor: "#nascimento",
+    erroId: "erro-nascimento",
+    mensagem: "Informe o ano de nascimento com 4 números, como 1990.",
+  },
+  {
+    seletor: 'input[name="motivo"]',
+    erroId: "erro-motivo",
+    mensagem: "Escolha o motivo do contato.",
+  },
+  {
+    seletor: "#consentimento",
+    erroId: "erro-consentimento",
+    mensagem: "Precisamos da sua autorização para responder.",
+  },
 ];
-let indiceFiltro = 0;
 
-btnFiltroImagem?.addEventListener("click", () => {
-  if (!imagemCurso) return;
+function validarFormulario() {
+  let primeiroInvalido = null;
 
-  indiceFiltro = (indiceFiltro + 1) % filtrosImagem.length;
-  imagemCurso.style.filter = filtrosImagem[indiceFiltro];
-  btnFiltroImagem.setAttribute("aria-pressed", String(indiceFiltro !== 0));
+  regras.forEach((regra) => {
+    const campo = document.querySelector(regra.seletor);
+    const erro = document.getElementById(regra.erroId);
+
+    if (!campo || !erro) {
+      return;
+    }
+
+    if (campo.checkValidity()) {
+      campo.removeAttribute("aria-invalid");
+      erro.textContent = "";
+    } else {
+      campo.setAttribute("aria-invalid", "true");
+      erro.textContent = regra.mensagem;
+      primeiroInvalido ??= campo;
+    }
+  });
+
+  primeiroInvalido?.focus();
+  return primeiroInvalido === null;
+}
+
+formContato?.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+
+  if (retornoFormulario) {
+    retornoFormulario.hidden = true;
+  }
+
+  if (!validarFormulario()) {
+    return;
+  }
+
+  const dados = new FormData(formContato);
+  const primeiroNome = String(dados.get("nome")).trim().split(" ")[0];
+
+  if (retornoFormulario) {
+    retornoFormulario.textContent = `Tudo certo, ${primeiroNome}! Recebemos a sua mensagem e vamos responder em até 2 dias úteis.`;
+    retornoFormulario.hidden = false;
+    retornoFormulario.focus();
+  }
+
+  formContato.reset();
 });
