@@ -10,7 +10,7 @@
 
 @theme inline {
   --font-sans: var(--fonte-nunito); /*fonta padrão do site:Nunito*/
-  --font-mono: var(--fonte-natal); /* cria a classe font-natal para títulos*/
+  --font-natal: var(--fonte-natal); /* cria a classe font-natal para títulos*/
 }
 
 body {

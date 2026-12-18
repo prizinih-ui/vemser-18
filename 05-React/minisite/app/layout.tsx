@@ -21,17 +21,14 @@ export const metadata: Metadata = { //as info que vão para o head do HTML
   description: "Mini site da Task 01 - Individual (Módulo 02 - Typescript, React & Next.js)", //descrição para buscar e compartilhar link
 };
 
-//componente de layout: a moldura de todas as páginas do site
-//children = a página da rota atual, que entra no "buraco" da moldura
-//lang="pt-BR" avisa navegador e leitores de tela que o site está em português
-//className recebe as variáveis das duas fontes para o CSS conseguir usá-las
+//moldura: Header em cima, página da rota no meio e Footer embaixo
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
       className={`${natal.variable} ${nunito.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col"><Header />{children}<Footer /></body> {/* moldura: Header, página da rota e Footer */}
+      <body className="min-h-full flex flex-col"><Header />{children}<Footer /></body>
     </html>
   );
 }
