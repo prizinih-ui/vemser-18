@@ -14,7 +14,7 @@ export default function Header() {
     return (
         <header className="bg-noel">
             <div className= "mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-4">
-                <Link href="/" className="font-natal text-3xl font-bold text-neve">
+                <Link href="/" className="font-natal text-5xl font-bold text-neve">
                     Oficina do Noel
                     </Link> {/*clica e vai para o início*/}
                     <nav aria-label="Navegação principal">
@@ -27,6 +27,10 @@ export default function Header() {
                      </ul>
                     </nav>
                 </div>
+                <div
+                    aria-hidden="true"
+                    className="h-3 bg-[repeating-linear-gradient(135deg,var(--color-noel)_0_12px,white_12px_24px)]"
+                /> {/* faixa decorativa de bengala: listras diagonais vermelhas e brancas */}
              </header>
          );
 }

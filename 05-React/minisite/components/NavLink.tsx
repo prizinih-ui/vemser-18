@@ -12,7 +12,7 @@ export default function NavLink({href,texto,icone}: NavLinkProps) {
     return(
         <Link
         href={href}
-        className="flex items-center gap-1 rounded-full px-3 py-1 text-neve transition-colors hover:bg-neve hover:text-noel"
+        className="flex items-center gap-1 rounded-full border-2 border-neve bg-neve px-3 py-1 font-bold text-noel transition-colors hover:border-ouro"
     >
         <span aria-hidden="true">{icone}</span> {/* emoji decorativo: aria-hidden faz o leitor de tela pular */}
         {texto}
