@@ -17,32 +17,32 @@ export default function Home(){
       </section>
 
       <section className="relative mx-auto -mt-16 flex max-w-5xl flex-col items-center gap-8 px-6 pb-12 text-center md:-mt-24"> {/* título pousado sobre a neve esfumada */}
-        <h1 className="font-natal text-6xl font-bold text-noel">Bem-vindo à Oficina do Noel</h1>
+        <h1 className="font-natal text-6xl font-bold text-noel">Bem-vindo à Oficina do DevNoel</h1>
         <p className="max-w-2xl text-lg">
-          Aqui o código vira presente! Descubra como o TypeScript embrulha o código,
-          como o React monta os brinquedos e como o Next.js entrega tudo de trenó.
+          Venha aprender na Oficina do DevNoel como funcionam o TypeScript, o React e o Next.js,
+          de um jeito fácil e natalino!
         </p>
       </section>
 
       <section className="mx-auto grid max-w-5xl gap-6 px-6 pb-16 md:grid-cols-3"> {/* grade de cards: 1 coluna no celular, 3 no computador */}
         <Card
           href="/typescript"
-          titulo="Embrulhando presentes"
-          descricao="Como o TypeScript é transpilado para JavaScript."
+          titulo="TypeScript"
+          subtitulo="Embrulhando presentes"
           imagem="/img/ts-etiqueta.jpeg"
           alt="Elfo amarrando uma etiqueta num presente vermelho"
         />
         <Card
           href="/react-vite"
-          titulo="Fábrica de brinquedos"
-          descricao="React puro com Vite: React DOM e React Router."
+          titulo="React + Vite"
+          subtitulo="Fábrica de brinquedos"
           imagem="/img/vite-maquina.jpeg"
           alt="Rena apertando o botão vermelho de uma máquina de brinquedos"
         />
         <Card
           href="/nextjs"
-          titulo="A rota do trenó"
-          descricao="Next.js: App Router, Pages Router, Server e Client Components."
+          titulo="Next.js"
+          subtitulo="A rota do trenó"
           imagem="/img/next-mapas.jpeg"
           alt="Elfo comparando um mapa novo com um pergaminho antigo"
         />

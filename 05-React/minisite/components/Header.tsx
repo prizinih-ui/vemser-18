@@ -1,5 +1,6 @@
 import Link from "next/link"; //Link do next para o nome do site levar à pag. inicial
-import NavLink from "./NavLink"; //importa o componente NavLink, que é um link do menu com ícone e texto
+import NavLink from "./NavLink";
+import FaixaBengala from "./FaixaBengala"; //faixa listrada reaproveitada no Header e no Footer //importa o componente NavLink, que é um link do menu com ícone e texto
 
 //lista de link dos menus
 const navItems = [
@@ -15,7 +16,7 @@ export default function Header() {
         <header className="bg-noel">
             <div className= "mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-4">
                 <Link href="/" className="font-natal text-5xl font-bold text-neve">
-                    Oficina do Noel
+                    Oficina do DevNoel
                     </Link> {/*clica e vai para o início*/}
                     <nav aria-label="Navegação principal">
                         <ul className="flex flex-wrap gap-2">
@@ -27,10 +28,7 @@ export default function Header() {
                      </ul>
                     </nav>
                 </div>
-                <div
-                    aria-hidden="true"
-                    className="h-3 bg-[repeating-linear-gradient(135deg,var(--color-noel)_0_12px,white_12px_24px)]"
-                /> {/* faixa decorativa de bengala: listras diagonais vermelhas e brancas */}
+                <FaixaBengala /> {/* faixa decorativa de bengala, embaixo do Header */}
              </header>
          );
 }

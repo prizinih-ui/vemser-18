@@ -19,3 +19,23 @@ body {
   color: var(--color-chocolate);
 }
 
+/* código no meio do texto (ex.: <code>number</code> dentro de um parágrafo) */
+p code,
+li code,
+td code {
+  @apply rounded bg-ouro/30 px-1 font-mono text-[0.9em];
+}
+
+/* tabelas das páginas de conteúdo */
+.tabela {
+  @apply w-full border-collapse text-left text-sm;
+}
+
+.tabela th,
+.tabela td {
+  @apply border border-dourado/40 px-3 py-2 align-top;
+}
+
+.tabela th {
+  @apply bg-pinheiro text-neve;
+}

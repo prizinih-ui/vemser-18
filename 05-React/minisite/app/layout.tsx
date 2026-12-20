@@ -17,7 +17,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = { //as info que vão para o head do HTML
-  title: "Oficina do Noel | TS, REACT e NEXT.JS", //título aba do navegador
+  title: "Oficina do DevNoel | TypeScript, React e Next.js", //título aba do navegador
   description: "Mini site da Task 01 - Individual (Módulo 02 - Typescript, React & Next.js)", //descrição para buscar e compartilhar link
 };
 
