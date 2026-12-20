@@ -1,6 +1,7 @@
 import type { Metadata } from "next"; //tipo das informações da aba do navegador
 import Cena from "@/components/Cena"; //personagem + quadro de explicação
 import Codigo from "@/components/Codigo"; //bloco de código com cara de editor
+import BotaoPresente from "@/components/BotaoPresente"; //Client Component: botão interativo
 
 //título próprio desta página na aba do navegador
 export const metadata: Metadata = {
@@ -98,6 +99,7 @@ export default function NextjsPage() {
         </ul>
         <p>
           Neste site, são Server Components o Header, o Footer, o Card, a Cena e todas as páginas.
+          Já o NavLink (as pílulas do menu) e o botão do presente, mais abaixo, são Client Components.
         </p>
       </Cena>
 
@@ -123,6 +125,8 @@ export default function Contador() {
     </button>
   );
 }`}</Codigo>
+        <p><strong>Experimente:</strong> este botão é um Client Component de verdade.</p>
+        <BotaoPresente /> {/* ilha interativa dentro de uma página que é Server Component */}
       </Cena>
     </main>
   );
