@@ -1,4 +1,5 @@
 import Image from 'next/image' //next já otimiza
+import Card from "@/components/Card"; //card reaproveitável de cada tema
 
 //página inicial (rota "/")
 export default function Home(){
@@ -21,6 +22,30 @@ export default function Home(){
           Aqui o código vira presente! Descubra como o TypeScript embrulha o código,
           como o React monta os brinquedos e como o Next.js entrega tudo de trenó.
         </p>
+      </section>
+
+      <section className="mx-auto grid max-w-5xl gap-6 px-6 pb-16 md:grid-cols-3"> {/* grade de cards: 1 coluna no celular, 3 no computador */}
+        <Card
+          href="/typescript"
+          titulo="Embrulhando presentes"
+          descricao="Como o TypeScript é transpilado para JavaScript."
+          imagem="/img/ts-etiqueta.jpeg"
+          alt="Elfo amarrando uma etiqueta num presente vermelho"
+        />
+        <Card
+          href="/react-vite"
+          titulo="Fábrica de brinquedos"
+          descricao="React puro com Vite: React DOM e React Router."
+          imagem="/img/vite-maquina.jpeg"
+          alt="Rena apertando o botão vermelho de uma máquina de brinquedos"
+        />
+        <Card
+          href="/nextjs"
+          titulo="A rota do trenó"
+          descricao="Next.js: App Router, Pages Router, Server e Client Components."
+          imagem="/img/next-mapas.jpeg"
+          alt="Elfo comparando um mapa novo com um pergaminho antigo"
+        />
       </section>
 </main>
 );
