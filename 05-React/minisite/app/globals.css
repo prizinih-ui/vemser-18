@@ -28,7 +28,7 @@ td code {
 
 /* tabelas das páginas de conteúdo */
 .tabela {
-  @apply w-full border-collapse text-left text-sm;
+  @apply w-full min-w-[32rem] border-collapse text-left text-sm;
 }
 
 .tabela th,
