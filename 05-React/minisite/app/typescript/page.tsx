@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 //página da rota "/typescript": a pasta typescript dentro de app vira o endereço
 export default function TypeScriptPage() {
   return (
-    <main className="mx-auto flex max-w-5xl flex-1 flex-col gap-16 px-6 py-12"> {/* conteúdo centralizado, cenas empilhadas */}
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-16 px-6 py-12"> {/* conteúdo centralizado, cenas empilhadas */}
       <header className="text-center"> {/* abertura da página */}
         <h1 className="font-natal text-6xl font-bold text-noel">Embrulhando presentes</h1>
         <p className="mt-4 text-lg">Do TypeScript ao JavaScript: a esteira da oficina.</p>

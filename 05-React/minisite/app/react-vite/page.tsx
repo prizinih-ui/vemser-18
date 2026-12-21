@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 //página da rota "/react-vite": a pasta react-vite dentro de app vira o endereço
 export default function ReactVitePage() {
   return (
-    <main className="mx-auto flex max-w-5xl flex-1 flex-col gap-16 px-6 py-12"> {/* conteúdo centralizado, cenas empilhadas */}
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-16 px-6 py-12"> {/* conteúdo centralizado, cenas empilhadas */}
       <header className="text-center"> {/* abertura da página */}
         <h1 className="font-natal text-6xl font-bold text-noel">Fábrica de brinquedos</h1>
         <p className="mt-4 text-lg">React puro com Vite: como a fábrica monta e entrega os brinquedos.</p>

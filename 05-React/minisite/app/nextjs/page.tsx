@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 //página da rota "/nextjs": a pasta nextjs dentro de app vira o endereço
 export default function NextjsPage() {
   return (
-    <main className="mx-auto flex max-w-5xl flex-1 flex-col gap-16 px-6 py-12"> {/* conteúdo centralizado, cenas empilhadas */}
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-16 px-6 py-12"> {/* conteúdo centralizado, cenas empilhadas */}
       <header className="text-center"> {/* abertura da página */}
         <h1 className="font-natal text-6xl font-bold text-noel">A rota do trenó</h1>
         <p className="mt-4 text-lg">Next.js: o framework que prepara tudo no Polo Norte e entrega de trenó.</p>
